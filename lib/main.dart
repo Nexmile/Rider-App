@@ -10,6 +10,7 @@ import 'core/network/api_client.dart';
 import 'core/push/device_registrar.dart';
 import 'core/push/firebase_push_service.dart';
 import 'core/push/push_service.dart';
+import 'core/services/crash_reporting.dart';
 import 'core/services/preferences_service.dart';
 import 'features/auth/data/auth_repository.dart';
 import 'features/auth/data/auth_session.dart';
@@ -18,6 +19,7 @@ import 'features/auth/data/token_store.dart';
 import 'features/auth/state/auth_controller.dart';
 import 'features/rider/data/location_service.dart';
 import 'core/push/offer_ringer.dart';
+import 'features/rider/data/order_chat_repository.dart';
 import 'features/rider/data/payout_repository.dart';
 import 'features/rider/data/rider_repository.dart';
 import 'features/rider/state/order_controller.dart';
@@ -70,6 +72,11 @@ Future<void> main() async {
   // route. See docs/PUSH-SETUP.md.
   final PushService pushService =
       await FirebasePushService.start() ?? const NoopPushService();
+
+  // Crashes to Firebase Crashlytics, now that push has started Firebase.
+  // Release builds only; a build without Firebase skips it.
+  await CrashReporting.start();
+
   final DeviceRegistrar deviceRegistrar = DeviceRegistrar(
     push: pushService,
     repository: ApiDeviceRepository(apiClient),
@@ -127,6 +134,8 @@ Future<void> main() async {
         alert: AppOfferAlert(push: pushService),
       ),
       pushService: pushService,
+      // Opened only for an order whose `chat` says it has one.
+      orderChatRepository: ApiOrderChatRepository(apiClient),
     ),
   );
 }

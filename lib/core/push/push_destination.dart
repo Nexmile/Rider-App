@@ -15,9 +15,17 @@ import '../router/app_router.dart';
 /// somebody else, a rider who has been taken off duty.
 @immutable
 class PushDestination {
-  const PushDestination({required this.routeName, this.refreshBoard = false});
+  const PushDestination({
+    required this.routeName,
+    this.refreshBoard = false,
+    this.chatOrderId,
+  });
 
   final String routeName;
+
+  /// Set for a customer's chat message: the order whose chat to open over
+  /// [routeName].
+  final String? chatOrderId;
 
   /// Whether the board should be re-fetched on arrival.
   ///
@@ -45,9 +53,11 @@ class PushDestination {
     // `order.offer` is the one notification that is not a courtesy: an order
     // sits going cold until a rider takes it, so the board is refreshed rather
     // than left showing whatever it held when the phone buzzed.
+    final String orderId = '${data['order_id'] ?? ''}'.trim();
     return PushDestination(
       routeName: AppRoutes.home,
       refreshBoard: type == 'order.offer',
+      chatOrderId: type == 'order.chat' && orderId.isNotEmpty ? orderId : null,
     );
   }
 
@@ -55,8 +65,9 @@ class PushDestination {
   bool operator ==(Object other) =>
       other is PushDestination &&
       other.routeName == routeName &&
-      other.refreshBoard == refreshBoard;
+      other.refreshBoard == refreshBoard &&
+      other.chatOrderId == chatOrderId;
 
   @override
-  int get hashCode => Object.hash(routeName, refreshBoard);
+  int get hashCode => Object.hash(routeName, refreshBoard, chatOrderId);
 }

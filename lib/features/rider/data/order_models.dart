@@ -1,6 +1,9 @@
 import 'package:flutter/foundation.dart';
 
+import 'chat_models.dart' show OrderChatInfo;
 import 'kyc_models.dart' show nullableString;
+
+export 'chat_models.dart' show OrderChatInfo;
 
 /// Where an order is in its life, from the rider's point of view.
 ///
@@ -338,6 +341,8 @@ class RiderOrder {
     required this.deliveryFee,
     required this.collectCash,
     required this.pickupCodeRequired,
+    this.tip = 0,
+    this.chat,
     this.dropoff,
     this.deliveryDistanceMetres,
     this.itemCount,
@@ -379,6 +384,15 @@ class RiderOrder {
   /// money, so it is shown plainly wherever the order is.
   final double collectCash;
 
+  /// What the customer tipped, in rupees; 0 with no tip. All of it is the
+  /// rider's, paid with their payout. Sent once the order is this rider's,
+  /// never on an offer, so a tip cannot decide which orders get taken.
+  final double tip;
+
+  /// The chat with the customer: on, and how much is unread. Null from a
+  /// server without the chat, which hides the chat button.
+  final OrderChatInfo? chat;
+
   final bool pickupCodeRequired;
   final String? customerNote;
 
@@ -410,8 +424,10 @@ class RiderOrder {
     return b.id.compareTo(a.id);
   }
 
-  /// The rider's own take on this job.
-  double get earnings => deliveryFee;
+  /// The rider's own take on this job: the delivery fee and any tip.
+  double get earnings => deliveryFee + tip;
+
+  bool get hasTip => tip > 0;
 
   /// True while the API will still accept a hand-back.
   bool get canRelease => status.isActive && !status.isCollected;
@@ -452,6 +468,8 @@ class RiderOrder {
       orderValue: _num(json['order_value']),
       deliveryFee: _num(json['delivery_fee']),
       collectCash: _num(json['collect_cash']),
+      tip: _num(json['tip_amount']),
+      chat: OrderChatInfo.fromJson(json['chat']),
       pickupCodeRequired: json['pickup_code_required'] as bool? ?? false,
       customerNote: nullableString(json['customer_note']),
       // `created_at` is when an order is placed, under the name some

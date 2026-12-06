@@ -3097,6 +3097,174 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Approved — go online and start earning'**
   String get kycStepApproved;
+
+  /// Under an order's earnings when the customer tipped.
+  ///
+  /// In en, this message translates to:
+  /// **'Includes {amount} tip'**
+  String tipIncluded(String amount);
+
+  /// On the delivery screen when the customer has tipped.
+  ///
+  /// In en, this message translates to:
+  /// **'The customer tipped {amount}'**
+  String tipFromCustomer(String amount);
+
+  /// Line under 'The customer tipped' on the delivery screen.
+  ///
+  /// In en, this message translates to:
+  /// **'All yours, paid with your weekly payout. Nothing to collect.'**
+  String get tipPaidWithPayout;
+
+  /// Line on a payout receipt: customers' tips for the week.
+  ///
+  /// In en, this message translates to:
+  /// **'Tips'**
+  String get payoutTips;
+
+  /// Who the rider is chatting with, under their name in the chat.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer'**
+  String get chatCustomer;
+
+  /// Which order the chat is about.
+  ///
+  /// In en, this message translates to:
+  /// **'Order {number}'**
+  String chatOrderNumber(String number);
+
+  /// Button on the delivery screen that opens the chat with the customer.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat with {name}'**
+  String chatWithCustomer(String name);
+
+  /// The same button when the customer's name is not known.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat with the customer'**
+  String get chatWithCustomerGeneric;
+
+  /// Note at the top of the chat with the customer.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop before you type'**
+  String get chatSafetyTitle;
+
+  /// Line under 'Stop before you type'.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a quick reply, or pull over to type a message.'**
+  String get chatSafetyBody;
+
+  /// Empty chat with the customer.
+  ///
+  /// In en, this message translates to:
+  /// **'No messages yet. A quick reply keeps the customer updated.'**
+  String get chatEmpty;
+
+  /// Placeholder in the chat's text box.
+  ///
+  /// In en, this message translates to:
+  /// **'Type a message'**
+  String get chatHint;
+
+  /// Sends a typed chat message.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get chatSend;
+
+  /// Under a chat message being sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending…'**
+  String get chatSending;
+
+  /// Under a chat message the server has received.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent'**
+  String get chatSent;
+
+  /// Under a chat message the customer has read.
+  ///
+  /// In en, this message translates to:
+  /// **'Seen'**
+  String get chatSeen;
+
+  /// Under a chat message that failed to send.
+  ///
+  /// In en, this message translates to:
+  /// **'Not sent. Tap to try again.'**
+  String get chatNotSent;
+
+  /// Replaces the text box once the chat has closed.
+  ///
+  /// In en, this message translates to:
+  /// **'This chat has closed.'**
+  String get chatClosed;
+
+  /// Quick reply the rider can send to the customer.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m on my way'**
+  String get chatQrOnMyWay;
+
+  /// Quick reply the rider can send to the customer.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m at the restaurant, waiting for your food'**
+  String get chatQrAtRestaurant;
+
+  /// Quick reply the rider can send to the customer.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'ve arrived'**
+  String get chatQrArrived;
+
+  /// Quick reply the rider can send to the customer.
+  ///
+  /// In en, this message translates to:
+  /// **'Stuck in traffic. A few more minutes'**
+  String get chatQrTraffic;
+
+  /// Quick reply the rider can send to the customer.
+  ///
+  /// In en, this message translates to:
+  /// **'I can\'t find your address. Please call me'**
+  String get chatQrCantFind;
+
+  /// Quick reply the rider can send to the customer.
+  ///
+  /// In en, this message translates to:
+  /// **'Please come to the gate'**
+  String get chatQrComeToGate;
+
+  /// Quick reply from the customer, shown to the rider.
+  ///
+  /// In en, this message translates to:
+  /// **'Please leave it at the door'**
+  String get chatQrLeaveAtDoor;
+
+  /// Quick reply from the customer, shown to the rider.
+  ///
+  /// In en, this message translates to:
+  /// **'Please call me when you arrive'**
+  String get chatQrCallOnArrival;
+
+  /// Quick reply from the customer, shown to the rider.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m coming down'**
+  String get chatQrComingDown;
+
+  /// Quick reply from the customer, shown to the rider.
+  ///
+  /// In en, this message translates to:
+  /// **'Please wait a few minutes'**
+  String get chatQrWaitFewMinutes;
 }
 
 class _AppLocalizationsDelegate

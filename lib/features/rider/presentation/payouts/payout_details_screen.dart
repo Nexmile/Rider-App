@@ -246,6 +246,12 @@ class _Breakdown extends StatelessWidget {
             label: l10n.payoutDeliveryEarnings,
             amount: formatAmount(l10n, payout.deliveryEarnings),
           ),
+          if (payout.hasTipEarnings)
+            _Line(
+              key: const ValueKey<String>('payout-tips'),
+              label: l10n.payoutTips,
+              amount: formatAmount(l10n, payout.tipEarnings),
+            ),
           if (payout.hasReferralEarnings)
             _Line(
               label: l10n.payoutReferralEarnings,
@@ -296,6 +302,7 @@ class _Breakdown extends StatelessWidget {
 
 class _Line extends StatelessWidget {
   const _Line({
+    super.key,
     required this.label,
     required this.amount,
     this.note,

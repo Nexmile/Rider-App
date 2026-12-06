@@ -82,8 +82,10 @@ class OrderCard extends StatelessWidget {
                     FittedBox(
                       fit: BoxFit.scaleDown,
                       alignment: AlignmentDirectional.centerStart,
+                      // The fee alone: this card is the board, before the
+                      // order is taken, and a tip is never part of that choice.
                       child: NxMoneyText(
-                        order.earnings,
+                        order.deliveryFee,
                         colour: t.primary,
                         style: NxType.display.copyWith(fontSize: 34),
                       ),

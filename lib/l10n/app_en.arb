@@ -1608,5 +1608,89 @@
   "@kycStepVerifying": {"description": "Current stop on the verification timeline."},
 
   "kycStepApproved": "Approved — go online and start earning",
-  "@kycStepApproved": {"description": "Last stop on the verification timeline."}
+  "@kycStepApproved": {"description": "Last stop on the verification timeline."},
+
+  "tipIncluded": "Includes {amount} tip",
+  "@tipIncluded": {"description": "Under an order's earnings when the customer tipped.", "placeholders": {"amount": {"type": "String", "example": "₹20"}}},
+
+  "tipFromCustomer": "The customer tipped {amount}",
+  "@tipFromCustomer": {"description": "On the delivery screen when the customer has tipped.", "placeholders": {"amount": {"type": "String", "example": "₹20"}}},
+
+  "tipPaidWithPayout": "All yours, paid with your weekly payout. Nothing to collect.",
+  "@tipPaidWithPayout": {"description": "Line under 'The customer tipped' on the delivery screen."},
+
+  "payoutTips": "Tips",
+  "@payoutTips": {"description": "Line on a payout receipt: customers' tips for the week."},
+
+  "chatCustomer": "Customer",
+  "@chatCustomer": {"description": "Who the rider is chatting with, under their name in the chat."},
+
+  "chatOrderNumber": "Order {number}",
+  "@chatOrderNumber": {"description": "Which order the chat is about.", "placeholders": {"number": {"type": "String", "example": "NX-1042"}}},
+
+  "chatWithCustomer": "Chat with {name}",
+  "@chatWithCustomer": {"description": "Button on the delivery screen that opens the chat with the customer.", "placeholders": {"name": {"type": "String", "example": "Anand"}}},
+
+  "chatWithCustomerGeneric": "Chat with the customer",
+  "@chatWithCustomerGeneric": {"description": "The same button when the customer's name is not known."},
+
+  "chatSafetyTitle": "Stop before you type",
+  "@chatSafetyTitle": {"description": "Note at the top of the chat with the customer."},
+
+  "chatSafetyBody": "Tap a quick reply, or pull over to type a message.",
+  "@chatSafetyBody": {"description": "Line under 'Stop before you type'."},
+
+  "chatEmpty": "No messages yet. A quick reply keeps the customer updated.",
+  "@chatEmpty": {"description": "Empty chat with the customer."},
+
+  "chatHint": "Type a message",
+  "@chatHint": {"description": "Placeholder in the chat's text box."},
+
+  "chatSend": "Send",
+  "@chatSend": {"description": "Sends a typed chat message."},
+
+  "chatSending": "Sending…",
+  "@chatSending": {"description": "Under a chat message being sent."},
+
+  "chatSent": "Sent",
+  "@chatSent": {"description": "Under a chat message the server has received."},
+
+  "chatSeen": "Seen",
+  "@chatSeen": {"description": "Under a chat message the customer has read."},
+
+  "chatNotSent": "Not sent. Tap to try again.",
+  "@chatNotSent": {"description": "Under a chat message that failed to send."},
+
+  "chatClosed": "This chat has closed.",
+  "@chatClosed": {"description": "Replaces the text box once the chat has closed."},
+
+  "chatQrOnMyWay": "I'm on my way",
+  "@chatQrOnMyWay": {"description": "Quick reply the rider can send to the customer."},
+
+  "chatQrAtRestaurant": "I'm at the restaurant, waiting for your food",
+  "@chatQrAtRestaurant": {"description": "Quick reply the rider can send to the customer."},
+
+  "chatQrArrived": "I've arrived",
+  "@chatQrArrived": {"description": "Quick reply the rider can send to the customer."},
+
+  "chatQrTraffic": "Stuck in traffic. A few more minutes",
+  "@chatQrTraffic": {"description": "Quick reply the rider can send to the customer."},
+
+  "chatQrCantFind": "I can't find your address. Please call me",
+  "@chatQrCantFind": {"description": "Quick reply the rider can send to the customer."},
+
+  "chatQrComeToGate": "Please come to the gate",
+  "@chatQrComeToGate": {"description": "Quick reply the rider can send to the customer."},
+
+  "chatQrLeaveAtDoor": "Please leave it at the door",
+  "@chatQrLeaveAtDoor": {"description": "Quick reply from the customer, shown to the rider."},
+
+  "chatQrCallOnArrival": "Please call me when you arrive",
+  "@chatQrCallOnArrival": {"description": "Quick reply from the customer, shown to the rider."},
+
+  "chatQrComingDown": "I'm coming down",
+  "@chatQrComingDown": {"description": "Quick reply from the customer, shown to the rider."},
+
+  "chatQrWaitFewMinutes": "Please wait a few minutes",
+  "@chatQrWaitFewMinutes": {"description": "Quick reply from the customer, shown to the rider."}
 }

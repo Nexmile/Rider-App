@@ -587,15 +587,32 @@ class _HistoryRow extends StatelessWidget {
             ),
             if (delivered) ...<Widget>[
               const SizedBox(width: NxSpace.sm),
-              NxMoneyText(
-                order.earnings,
-                sign: '+',
-                split: false,
-                colour: t.primary,
-                style: NxType.titleSmall.copyWith(
-                  fontSize: 17,
-                  fontWeight: FontWeight.w800,
-                ),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  NxMoneyText(
+                    order.earnings,
+                    sign: '+',
+                    split: false,
+                    colour: t.primary,
+                    style: NxType.titleSmall.copyWith(
+                      fontSize: 17,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                  // The earnings above already include it; this says how much.
+                  if (order.hasTip)
+                    Text(
+                      l10n.tipIncluded(formatAmount(l10n, order.tip)),
+                      key: ValueKey<String>('history-tip-${order.id}'),
+                      maxLines: 1,
+                      style: NxType.caption.copyWith(
+                        color: t.primary,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                ],
               ),
             ],
           ],

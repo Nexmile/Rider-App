@@ -16,6 +16,20 @@ void main() {
       expect(destination.refreshBoard, isTrue);
     });
 
+    test("a customer's message opens that order's chat", () {
+      final PushDestination? destination = PushDestination.fromData(
+        <String, Object?>{'type': 'order.chat', 'order_id': '512'},
+      );
+      expect(destination?.routeName, AppRoutes.home);
+      expect(destination?.chatOrderId, '512');
+      expect(
+        PushDestination.fromData(
+          <String, Object?>{'type': 'order.picked_up', 'order_id': '512'},
+        )?.chatOrderId,
+        isNull,
+      );
+    });
+
     test('every other order type opens the rider surface without a refetch',
         () {
       for (final String type in <String>[

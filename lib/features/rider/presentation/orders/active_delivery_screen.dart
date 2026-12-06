@@ -17,6 +17,7 @@ import '../navigation/nav_map.dart' show riderDotIcon;
 import '../navigation/navigation_screen.dart';
 import '../widgets/dropoff_details.dart';
 import 'order_formatting.dart';
+import '../chat/order_chat_screen.dart';
 import 'widgets/contact_actions.dart';
 import 'widgets/order_empty_state.dart';
 import 'widgets/pickup_code_sheet.dart';
@@ -117,8 +118,16 @@ class ActiveDeliveryScreen extends StatelessWidget {
           // rider is personally liable for, and burying it under a list is
           // how a prepaid order gets charged twice.
           _CashStrip(order: order),
+          if (order.hasTip) ...<Widget>[
+            const SizedBox(height: NxSpace.sm),
+            _TipStrip(tip: order.tip),
+          ],
           const SizedBox(height: NxSpace.sm),
           _CurrentStop(order: order),
+          if (order.chat?.enabled ?? false) ...<Widget>[
+            const SizedBox(height: NxSpace.sm),
+            _ChatButton(order: order),
+          ],
           const SizedBox(height: NxSpace.sm),
           _OtherStop(order: order),
           if (order.customerNote != null) ...<Widget>[
@@ -793,6 +802,123 @@ class _CashStrip extends StatelessWidget {
   }
 }
 
+/// Opens the chat with the customer, with what is unread on it.
+class _ChatButton extends StatelessWidget {
+  const _ChatButton({required this.order});
+
+  final RiderOrder order;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final NxTokens t = context.nx;
+    final String? name = order.dropoff?.contactName.trim();
+    final String first =
+        name == null || name.isEmpty ? '' : name.split(' ').first;
+    final int unread = order.chat?.unread ?? 0;
+    return OutlinedButton(
+      key: const ValueKey<String>('delivery-chat'),
+      style: OutlinedButton.styleFrom(
+        minimumSize: const Size.fromHeight(52),
+        foregroundColor: t.primary,
+        side: BorderSide(color: t.border),
+        backgroundColor: t.surface,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+      ),
+      onPressed: () {
+        final OrderController orders = context.read<OrderController>();
+        // The unread count clears on the server as the chat is read, so the
+        // order is read again on the way back.
+        Navigator.of(context)
+            .push(
+              OrderChatScreen.route(
+                orderId: order.id,
+                orderNumber: order.orderNumber,
+                customerName: name,
+                customerPhone: order.dropoff?.contactPhone,
+              ),
+            )
+            .then((_) => orders.loadActive(silent: true));
+      },
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          Badge(
+            key: const ValueKey<String>('delivery-chat-unread'),
+            isLabelVisible: unread > 0,
+            label: Text('$unread'),
+            backgroundColor: t.action,
+            child: const Icon(Icons.chat_rounded, size: 20),
+          ),
+          const SizedBox(width: NxSpace.xs),
+          Flexible(
+            child: Text(
+              first.isEmpty
+                  ? l10n.chatWithCustomerGeneric
+                  : l10n.chatWithCustomer(first),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: NxType.titleSmall.copyWith(
+                fontSize: 15,
+                color: t.primary,
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// The customer tipped: said once, warmly, under the cash line. Nothing to
+/// collect for it; it comes with the payout.
+class _TipStrip extends StatelessWidget {
+  const _TipStrip({required this.tip});
+
+  final double tip;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final NxTokens t = context.nx;
+    return Container(
+      key: const ValueKey<String>('delivery-tip'),
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+      decoration: BoxDecoration(
+        color: t.primarySoft,
+        borderRadius: BorderRadius.circular(18),
+      ),
+      child: Row(
+        children: <Widget>[
+          Icon(Icons.volunteer_activism_rounded, color: t.primary),
+          const SizedBox(width: NxSpace.sm),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                Text(
+                  l10n.tipFromCustomer(formatAmount(l10n, tip)),
+                  style: NxType.titleSmall.copyWith(
+                    fontSize: 15,
+                    color: t.primary,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+                Text(
+                  l10n.tipPaidWithPayout,
+                  style: NxType.bodySmall.copyWith(color: t.inkMuted),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 /// The stop the rider is riding to, in a card with a green edge: what and
 /// where, the door if it is the drop, and a call and the way there.
 class _CurrentStop extends StatelessWidget {
@@ -1256,22 +1382,33 @@ class _PrimaryAction extends StatelessWidget {
     // This screen has already swapped to its empty state, so the moment is
     // shown from the navigator, not from here.
     if (!navigator.mounted) return;
-    await _Delivered.show(navigator.context, earned: order.earnings);
+    await _Delivered.show(
+      navigator.context,
+      earned: order.earnings,
+      tip: order.tip,
+    );
   }
 }
 
 /// The moment a delivery closes: a tick drawn in, what it paid, and that the
 /// rider is back on the board.
 class _Delivered extends StatelessWidget {
-  const _Delivered({required this.earned});
+  const _Delivered({required this.earned, this.tip = 0});
 
   final double earned;
 
-  static Future<void> show(BuildContext context, {required double earned}) {
+  /// The part of [earned] the customer tipped.
+  final double tip;
+
+  static Future<void> show(
+    BuildContext context, {
+    required double earned,
+    double tip = 0,
+  }) {
     HapticFeedback.heavyImpact();
     return showDialog<void>(
       context: context,
-      builder: (_) => _Delivered(earned: earned),
+      builder: (_) => _Delivered(earned: earned, tip: tip),
     );
   }
 
@@ -1315,6 +1452,16 @@ class _Delivered extends StatelessWidget {
                 style: NxType.display.copyWith(fontSize: 40),
               ),
             ),
+            if (tip > 0)
+              Text(
+                l10n.tipIncluded(formatAmount(l10n, tip)),
+                key: const ValueKey<String>('delivered-tip'),
+                textAlign: TextAlign.center,
+                style: NxType.bodySmall.copyWith(
+                  color: t.primary,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
             const SizedBox(height: NxSpace.xs),
             Text(
               l10n.deliveryConfirmed,

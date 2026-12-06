@@ -96,7 +96,8 @@ class OrderOffer {
       pickupDistanceMetres: order.pickup.distanceMetres,
       deliveryDistanceMetres: order.deliveryDistanceMetres,
       itemCount: order.itemCount,
-      earnings: order.earnings,
+      // The fee alone: a tip is never part of the choice to take an order.
+      earnings: order.deliveryFee,
       collectCash: order.collectCash,
       fromBoard: true,
     );
@@ -169,6 +170,15 @@ abstract final class OfferMessage {
   /// `order_id`. Not the same message as [offer], though the app answers both
   /// with the same card.
   static const String boardOffer = 'order.offer';
+
+  /// A customer tipped on one of this rider's orders: `order_id` and
+  /// `amount`, with a notification saying so. Not a dispatch message; the
+  /// app only refreshes the order so the tip is on screen.
+  static const String tip = 'order.tip';
+
+  /// A customer wrote in an order's chat: `order_id`, with a notification
+  /// showing the message. A tap opens the chat.
+  static const String chat = 'order.chat';
 
   /// Every type the app turns into a card or uses to take one down.
   static const Set<String> dispatch = <String>{

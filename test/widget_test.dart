@@ -8,6 +8,9 @@ import 'package:google_maps_flutter/google_maps_flutter.dart' as gm;
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:nexmile_rider/app.dart';
+import 'package:nexmile_rider/features/rider/data/chat_models.dart';
+import 'package:nexmile_rider/features/rider/data/order_chat_repository.dart';
+import 'package:nexmile_rider/features/rider/presentation/chat/order_chat_screen.dart';
 import 'package:nexmile_rider/core/constants/app_assets.dart';
 import 'package:nexmile_rider/core/localization/app_language.dart';
 import 'package:nexmile_rider/core/network/api_client.dart';
@@ -568,6 +571,13 @@ class FakeRiderRepository implements RiderRepository {
     throw const ApiException(kind: ApiErrorKind.server, statusCode: 404);
   }
 
+  /// A tip the server attaches once the order is this rider's. Never on the
+  /// board copy, as with the real server.
+  double? tipOnAccept;
+
+  /// The chat the server opens once the order is this rider's.
+  OrderChatInfo? chatOnAccept;
+
   @override
   Future<RiderOrder> acceptOrder(String orderId) async {
     final ApiException? error = acceptError;
@@ -586,7 +596,13 @@ class FakeRiderRepository implements RiderRepository {
     }
 
     final RiderOrder taken = boardOrders.removeAt(index);
-    assigned = _copyWith(taken, status: OrderStatus.assigned, withDropoff: true);
+    assigned = _copyWith(
+      taken,
+      status: OrderStatus.assigned,
+      withDropoff: true,
+      tip: tipOnAccept,
+      chat: chatOnAccept,
+    );
     return assigned!;
   }
 
@@ -706,6 +722,8 @@ class FakeRiderRepository implements RiderRepository {
     RiderOrder order, {
     required OrderStatus status,
     bool withDropoff = false,
+    double? tip,
+    OrderChatInfo? chat,
   }) {
     return RiderOrder(
       id: order.id,
@@ -723,6 +741,8 @@ class FakeRiderRepository implements RiderRepository {
       orderValue: order.orderValue,
       deliveryFee: order.deliveryFee,
       collectCash: order.collectCash,
+      tip: tip ?? order.tip,
+      chat: chat ?? order.chat,
       pickupCodeRequired: order.pickupCodeRequired,
       customerNote: order.customerNote,
       placedAt: order.placedAt,
@@ -793,6 +813,7 @@ RiderOrder _pastOrder({
   OrderStatus status = OrderStatus.delivered,
   double fee = 46,
   double cash = 0,
+  double tip = 0,
 }) {
   return RiderOrder(
     id: id,
@@ -804,6 +825,7 @@ RiderOrder _pastOrder({
     orderValue: 420,
     deliveryFee: fee,
     collectCash: cash,
+    tip: tip,
     pickupCodeRequired: true,
     deliveredAt: status == OrderStatus.delivered ? at : null,
     placedAt: at,
@@ -882,6 +904,7 @@ Future<void> _pumpApp(
   FakePermissionGateway? permissions,
   PushService? push,
   Compass? compass,
+  OrderChatRepository? orderChat,
 }) async {
   final PreferencesService preferences = await _prefs(seed);
   _controller = AuthController(
@@ -915,8 +938,68 @@ Future<void> _pumpApp(
       permissionGateway: permissions ?? FakePermissionGateway(),
       pushService: push ?? const NoopPushService(),
       compass: compass ?? const Compass(),
+      orderChatRepository: orderChat ?? FakeOrderChat(),
     ),
   );
+}
+
+/// The chat with the customer, as the server keeps it.
+class FakeOrderChat implements OrderChatRepository {
+  FakeOrderChat({this.canSend = true});
+
+  final List<Map<String, dynamic>> thread = <Map<String, dynamic>>[];
+  bool canSend;
+  final List<Map<String, Object?>> sends = <Map<String, Object?>>[];
+
+  int get _nextId => thread.isEmpty ? 1 : (thread.last['id'] as int) + 1;
+
+  void customerSays(String body, {String? quickReply}) => thread.add(
+        <String, dynamic>{
+          'id': _nextId,
+          'client_id': 'customer-$_nextId',
+          'sender': 'customer',
+          'body': body,
+          'quick_reply': quickReply,
+          'created_at': '2026-12-06T08:08:00Z',
+        },
+      );
+
+  @override
+  Future<ChatPage> messages(String orderId, {int? afterId}) async =>
+      ChatPage.fromResponse(<String, dynamic>{
+        'data': <Map<String, dynamic>>[
+          for (final Map<String, dynamic> m in thread)
+            if (afterId == null || (m['id'] as int) > afterId) m,
+        ],
+        'meta': <String, dynamic>{
+          'can_send': canSend,
+          'customer': <String, dynamic>{'name': 'Anand R'},
+        },
+      });
+
+  @override
+  Future<ChatMessage> send(
+    String orderId, {
+    required String body,
+    required String clientId,
+    String? quickReply,
+  }) async {
+    sends.add(<String, Object?>{
+      'body': body,
+      'client_id': clientId,
+      'quick_reply': quickReply,
+    });
+    final Map<String, dynamic> saved = <String, dynamic>{
+      'id': _nextId,
+      'client_id': clientId,
+      'sender': 'rider',
+      'body': body,
+      'quick_reply': quickReply,
+      'created_at': '2026-12-06T08:09:00Z',
+    };
+    thread.add(saved);
+    return ChatMessage.fromJson(saved)!;
+  }
 }
 
 /// A compass the test turns by hand.
@@ -2323,6 +2406,7 @@ void main() {
       WidgetTester tester,
       FakeRiderRepository rider, {
       FakeLocationService? location,
+      FakeOrderChat? chat,
     }) async {
       _useTallPhone(tester);
       await _pumpApp(
@@ -2331,6 +2415,7 @@ void main() {
         session: _testSession(),
         riderRepository: rider,
         location: location,
+        orderChat: chat,
       );
       await _settleSplashLive(tester);
       await tester.tap(find.text('Orders'));
@@ -2343,6 +2428,78 @@ void main() {
       ..dutyStatus = DutyStatus.available
       ..hasReportedPosition = true
       ..boardOrders = <RiderOrder>[_boardOrder()];
+
+    testWidgets('a tip shows once the order is taken, and when it closes',
+        (WidgetTester tester) async {
+      final FakeRiderRepository rider = workingRider()
+        ..pickupCode = '4321'
+        ..tipOnAccept = 20;
+      await onBoard(tester, rider);
+      // The board never shows a tip: it is not part of choosing an order.
+      expect(find.byKey(const ValueKey<String>('delivery-tip')), findsNothing);
+
+      await tester.tap(find.text('Accept'));
+      await _pumpLive(tester);
+      expect(find.byKey(const ValueKey<String>('delivery-tip')), findsOneWidget);
+      expect(find.text('The customer tipped ₹20'), findsOneWidget);
+
+      await _swipe(tester, 'pickup-swipe');
+      await _pumpLive(tester);
+      await tester.enterText(find.byType(TextField), '4321');
+      await tester.tap(find.text('I have collected it').last);
+      await _pumpLive(tester);
+      await _swipe(tester, 'deliver-swipe');
+
+      // ₹46 fee and the ₹20 tip, with the tip named.
+      expect(find.text('+₹66'), findsOneWidget);
+      expect(find.byKey(const ValueKey<String>('delivered-tip')), findsOneWidget);
+      expect(find.text('Includes ₹20 tip'), findsOneWidget);
+    });
+
+    testWidgets('the customer chat opens from the delivery screen',
+        (WidgetTester tester) async {
+      final FakeOrderChat chat = FakeOrderChat()
+        ..customerSays('Kripya darwaze par chhod dein',
+            quickReply: 'leave_at_door');
+      final FakeRiderRepository rider = workingRider()
+        ..chatOnAccept =
+            const OrderChatInfo(enabled: true, canSend: true, unread: 1);
+      await onBoard(tester, rider, chat: chat);
+
+      await tester.tap(find.text('Accept'));
+      await _pumpLive(tester);
+      final Finder button = find.byKey(const ValueKey<String>('delivery-chat'));
+      await _scrollToDelivery(tester, button);
+      expect(find.text('Chat with Anand'), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byKey(const ValueKey<String>('delivery-chat-unread')),
+          matching: find.text('1'),
+        ),
+        findsOneWidget,
+      );
+
+      await tester.tap(button);
+      await _pumpLive(tester);
+      expect(find.byType(OrderChatScreen), findsOneWidget);
+      expect(find.text('Stop before you type'), findsOneWidget);
+      // The customer's quick reply, in the rider's language.
+      expect(find.text('Please leave it at the door'), findsOneWidget);
+
+      await tester.tap(find.byKey(const ValueKey<String>('order-chat-qr-arrived')));
+      await _pumpLive(tester);
+      expect(chat.sends.single['quick_reply'], 'arrived');
+      expect(chat.sends.single['body'], "I've arrived");
+      expect(find.textContaining('Sent'), findsOneWidget);
+    });
+
+    testWidgets('no chat from the server shows no chat button',
+        (WidgetTester tester) async {
+      await onBoard(tester, workingRider());
+      await tester.tap(find.text('Accept'));
+      await _pumpLive(tester);
+      expect(find.byKey(const ValueKey<String>('delivery-chat')), findsNothing);
+    });
 
     testWidgets('an offline rider is told why the board is empty',
         (WidgetTester tester) async {
@@ -4689,6 +4846,38 @@ void main() {
       await _pumpLive(tester);
     }
 
+    testWidgets('a tipped order counts the tip and says how much it was',
+        (WidgetTester tester) async {
+      final DateTime now = DateTime.now();
+      final FakeRiderRepository rider = _approvedRider();
+      rider._delivered.add(
+        _pastOrder(
+          id: '2101',
+          shop: 'Amma Mess',
+          at: DateTime(now.year, now.month, now.day, 12),
+          tip: 20,
+        ),
+      );
+      _useTallPhone(tester);
+      await _pumpApp(
+        tester,
+        seed: _languageChosen,
+        session: _testSession(),
+        riderRepository: rider,
+      );
+      await _settleSplashLive(tester);
+      await tester.tap(find.text('History'));
+      await _pumpLive(tester);
+
+      // ₹46 fee and ₹20 tip.
+      expect(find.text('+₹66'), findsOneWidget);
+      expect(
+        find.byKey(const ValueKey<String>('history-tip-2101')),
+        findsOneWidget,
+      );
+      expect(find.text('Includes ₹20 tip'), findsOneWidget);
+    });
+
     testWidgets('orders are grouped by day, with what each day earned',
         (WidgetTester tester) async {
       await openHistory(tester);
@@ -4860,6 +5049,29 @@ void main() {
         ),
         findsNWidgets(3),
       );
+    });
+
+    testWidgets('a week with tips lists them on the receipt',
+        (WidgetTester tester) async {
+      await openFirstWeek(
+        tester,
+        FakePayoutRepository(rows: <Map<String, dynamic>>[
+          _payoutRow(<String, dynamic>{'tip_earnings': 140.00}),
+        ]),
+      );
+      final Finder tips = find.byKey(const ValueKey<String>('payout-tips'));
+      await tester.ensureVisible(tips);
+      await tester.pumpAndSettle();
+      expect(find.descendant(of: tips, matching: find.text('Tips')),
+          findsOneWidget);
+      expect(find.descendant(of: tips, matching: find.text('₹140')),
+          findsOneWidget);
+    });
+
+    testWidgets('a week without tips has no tips line',
+        (WidgetTester tester) async {
+      await openFirstWeek(tester, FakePayoutRepository());
+      expect(find.byKey(const ValueKey<String>('payout-tips')), findsNothing);
     });
 
     test('decodes the row the backend documents', () {

@@ -60,6 +60,7 @@ class Payout {
     required this.periodEnd,
     required this.deliveryEarnings,
     required this.referralEarnings,
+    this.tipEarnings = 0,
     required this.carriedIn,
     required this.gross,
     required this.deductionsTotal,
@@ -79,6 +80,9 @@ class Payout {
 
   final double deliveryEarnings;
   final double referralEarnings;
+
+  /// Customers' tips for the week, all of them the rider's. Part of [gross].
+  final double tipEarnings;
 
   /// Money from an earlier week that was too small to transfer on its own and
   /// was folded into this one.
@@ -108,6 +112,8 @@ class Payout {
 
   bool get hasReferralEarnings => referralEarnings > 0;
 
+  bool get hasTipEarnings => tipEarnings > 0;
+
   factory Payout.fromJson(Map<String, dynamic> json) {
     final Object? rawDeductions = json['deductions'];
     return Payout(
@@ -116,6 +122,7 @@ class Payout {
       periodEnd: _date(json['period_end']),
       deliveryEarnings: _num(json['delivery_earnings']),
       referralEarnings: _num(json['referral_earnings']),
+      tipEarnings: _num(json['tip_earnings']),
       carriedIn: _num(json['carried_in']),
       gross: _num(json['gross']),
       deductionsTotal: _num(json['deductions_total']),

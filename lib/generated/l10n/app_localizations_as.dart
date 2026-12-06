@@ -1665,4 +1665,100 @@ class AppLocalizationsAs extends AppLocalizations {
 
   @override
   String get kycStepApproved => 'অনুমোদিত — অনলাইন হৈ উপাৰ্জন আৰম্ভ কৰক';
+
+  @override
+  String tipIncluded(String amount) {
+    return 'Includes $amount tip';
+  }
+
+  @override
+  String tipFromCustomer(String amount) {
+    return 'The customer tipped $amount';
+  }
+
+  @override
+  String get tipPaidWithPayout =>
+      'All yours, paid with your weekly payout. Nothing to collect.';
+
+  @override
+  String get payoutTips => 'Tips';
+
+  @override
+  String get chatCustomer => 'Customer';
+
+  @override
+  String chatOrderNumber(String number) {
+    return 'Order $number';
+  }
+
+  @override
+  String chatWithCustomer(String name) {
+    return 'Chat with $name';
+  }
+
+  @override
+  String get chatWithCustomerGeneric => 'Chat with the customer';
+
+  @override
+  String get chatSafetyTitle => 'Stop before you type';
+
+  @override
+  String get chatSafetyBody =>
+      'Tap a quick reply, or pull over to type a message.';
+
+  @override
+  String get chatEmpty =>
+      'No messages yet. A quick reply keeps the customer updated.';
+
+  @override
+  String get chatHint => 'Type a message';
+
+  @override
+  String get chatSend => 'Send';
+
+  @override
+  String get chatSending => 'Sending…';
+
+  @override
+  String get chatSent => 'Sent';
+
+  @override
+  String get chatSeen => 'Seen';
+
+  @override
+  String get chatNotSent => 'Not sent. Tap to try again.';
+
+  @override
+  String get chatClosed => 'This chat has closed.';
+
+  @override
+  String get chatQrOnMyWay => 'I\'m on my way';
+
+  @override
+  String get chatQrAtRestaurant =>
+      'I\'m at the restaurant, waiting for your food';
+
+  @override
+  String get chatQrArrived => 'I\'ve arrived';
+
+  @override
+  String get chatQrTraffic => 'Stuck in traffic. A few more minutes';
+
+  @override
+  String get chatQrCantFind => 'I can\'t find your address. Please call me';
+
+  @override
+  String get chatQrComeToGate => 'Please come to the gate';
+
+  @override
+  String get chatQrLeaveAtDoor => 'Please leave it at the door';
+
+  @override
+  String get chatQrCallOnArrival => 'Please call me when you arrive';
+
+  @override
+  String get chatQrComingDown => 'I\'m coming down';
+
+  @override
+  String get chatQrWaitFewMinutes => 'Please wait a few minutes';
 }

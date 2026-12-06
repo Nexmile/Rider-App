@@ -111,6 +111,9 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                   child: _Money(
                     label: l10n.earningsLabel,
                     value: formatAmount(l10n, order.earnings),
+                    note: order.hasTip
+                        ? l10n.tipIncluded(formatAmount(l10n, order.tip))
+                        : null,
                   ),
                 ),
                 const SizedBox(width: 12),
@@ -209,13 +212,16 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
 }
 
 class _Money extends StatelessWidget {
-  const _Money({required this.label, required this.value});
+  const _Money({required this.label, required this.value, this.note});
 
   final String label;
 
   /// Null means there is no amount — "Paid online". A zero here would read as
   /// an amount to collect.
   final String? value;
+
+  /// A line under the amount, such as the tip inside the earnings.
+  final String? note;
 
   @override
   Widget build(BuildContext context) {
@@ -255,6 +261,19 @@ class _Money extends StatelessWidget {
               ),
             ),
           ),
+          if (note case final String note) ...<Widget>[
+            const SizedBox(height: 4),
+            Text(
+              note,
+              key: const ValueKey<String>('order-tip-note'),
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: theme.textTheme.labelMedium?.copyWith(
+                color: theme.colorScheme.primary,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ],
         ],
       ),
     );

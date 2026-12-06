@@ -65,6 +65,12 @@ dependencies:
   # Loops the incoming-order ring on the alarm stream while the app is open,
   # so it plays at full volume even when the ringer is turned down.
   audioplayers: ^6.8.1
+  # Crash reports in the Firebase console, release builds only.
+  # Upgrade the firebase_* plugins together, never one alone: each pins one
+  # exact Firebase iOS SDK, and plugins from different releases stop the iOS
+  # build resolving. `flutter pub upgrade firebase_core firebase_messaging
+  # firebase_crashlytics` keeps them in step.
+  firebase_crashlytics: ^5.4.0
 
 dev_dependencies:
   flutter_test:

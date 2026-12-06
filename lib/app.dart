@@ -19,6 +19,8 @@ import 'features/auth/state/auth_controller.dart';
 import 'features/permissions/permission_gateway.dart';
 import 'features/rider/data/offer_models.dart';
 import 'features/rider/data/order_models.dart';
+import 'features/rider/data/order_chat_repository.dart';
+import 'features/rider/presentation/chat/order_chat_screen.dart';
 import 'features/rider/presentation/offers/incoming_offer_card.dart';
 import 'features/rider/state/offer_controller.dart';
 import 'features/rider/state/order_controller.dart';
@@ -38,6 +40,7 @@ class NexmileRiderApp extends StatefulWidget {
     this.pushService = const NoopPushService(),
     this.permissionGateway,
     this.compass = const Compass(),
+    this.orderChatRepository = const NoOrderChat(),
   });
 
   final PreferencesService preferences;
@@ -74,6 +77,10 @@ class NexmileRiderApp extends StatefulWidget {
   /// The phone's compass, for the navigation arrow. A test hands in one it
   /// can turn by hand.
   final Compass compass;
+
+  /// The chat with the customer of the order in hand. Opened only for an
+  /// order whose `chat` says it has one.
+  final OrderChatRepository orderChatRepository;
 
   @override
   State<NexmileRiderApp> createState() => _NexmileRiderAppState();
@@ -170,6 +177,19 @@ class _NexmileRiderAppState extends State<NexmileRiderApp>
     if (!widget.authController.isSignedIn) return;
     if (OfferMessage.typeOf(data) == OfferMessage.boardOffer) {
       unawaited(_offerFromBoard(data));
+      return;
+    }
+    // A customer tipped. The notification itself says so; this brings the
+    // order in hand and the history up to date, so the amount is on screen.
+    if (OfferMessage.typeOf(data) == OfferMessage.tip) {
+      unawaited(orderController.loadActive(silent: true));
+      unawaited(orderController.loadHistory());
+      return;
+    }
+    // A customer wrote. An open chat finds it on its next poll; this puts
+    // the unread count on the delivery screen's chat button.
+    if (OfferMessage.typeOf(data) == OfferMessage.chat) {
+      unawaited(orderController.loadActive(silent: true));
       return;
     }
     final bool setOffline = offerController.handleMessage(data);
@@ -272,6 +292,11 @@ class _NexmileRiderAppState extends State<NexmileRiderApp>
     // API, so a second copy on the stack would be the same screen twice.
     navigator.popUntil((Route<Object?> route) => route.isFirst);
     navigator.pushNamed(destination.routeName);
+    // A customer's message: the chat itself, over the working screen.
+    final String? chatOrder = destination.chatOrderId;
+    if (chatOrder != null) {
+      navigator.push(OrderChatScreen.route(orderId: chatOrder));
+    }
   }
 
   PreferencesService get preferences => widget.preferences;
@@ -295,6 +320,9 @@ class _NexmileRiderAppState extends State<NexmileRiderApp>
         ChangeNotifierProvider<OfferController>.value(value: offerController),
         Provider<PushService>.value(value: widget.pushService),
         Provider<Compass>.value(value: widget.compass),
+        Provider<OrderChatRepository>.value(
+          value: widget.orderChatRepository,
+        ),
         Provider<PreferencesService>.value(value: preferences),
         Provider<PermissionGateway>.value(
           value: widget.permissionGateway ??

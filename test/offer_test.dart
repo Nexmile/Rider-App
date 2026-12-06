@@ -104,6 +104,30 @@ Map<String, Object?> _push({
     };
 
 void main() {
+  group('tips', () {
+    test("a tip is the rider's, and never part of an offer", () {
+      final RiderOrder order = RiderOrder.fromJson(<String, dynamic>{
+        'id': 7,
+        'status': 'assigned',
+        'delivery_fee': '46.00',
+        'tip_amount': '20.00',
+        'collect_cash': 0,
+      });
+      expect(order.tip, 20);
+      expect(order.hasTip, isTrue);
+      expect(order.earnings, 66);
+      // Should a board copy ever carry one, the card still shows the fee.
+      expect(OrderOffer.fromBoardOrder(order).earnings, 46);
+
+      final RiderOrder untipped = RiderOrder.fromJson(<String, dynamic>{
+        'id': 8,
+        'delivery_fee': 46,
+      });
+      expect(untipped.hasTip, isFalse);
+      expect(untipped.earnings, 46);
+    });
+  });
+
   group('offer payload', () {
     test('parses the all-strings FCM shape', () {
       final OrderOffer offer = OrderOffer.fromData(_push(), receivedAt: _now)!;
