@@ -1760,30 +1760,30 @@ class AppLocalizationsMni extends AppLocalizations {
   String get chatQrWaitFewMinutes => 'Please wait a few minutes';
 
   @override
-  String get loginPhoneHint => '10-digit mobile number';
+  String get loginPhoneHint => 'মশিং ১০ গী মোবাইল নম্বর';
 
   @override
-  String get invalidPhone => 'Enter a valid 10-digit mobile number';
+  String get invalidPhone => 'অচুম্বা মশিং ১০ গী মোবাইল নম্বর হাপচিল্লু';
 
   @override
-  String get useEmailInstead => 'Use email instead';
+  String get useEmailInstead => 'মোবাইল নম্বরগী মহুত্তা ইমেল শিজিন্নৌ';
 
   @override
-  String get useMobileInstead => 'Use mobile number instead';
+  String get useMobileInstead => 'ইমেলগী মহুত্তা মোবাইল নম্বর শিজিন্নৌ';
 
   @override
   String otpSentBySms(String target) {
-    return 'Enter the 6-digit code we sent by SMS to $target';
+    return '$target-দা SMS-না থাখিবা মশিং ৬ গী কোদ হাপচিল্লু';
   }
 
   @override
   String get otpWrongCode =>
-      'That code isn\'t right. Check the latest message and try again.';
+      'কোদ অসি চুমদে। খ্বাইদগী অনৌবা মেসেজ য়েংলগা অমুক হন্না হোৎনবিয়ু।';
 
   @override
-  String get otpCodeExpired => 'That code has expired. Request a new one.';
+  String get otpCodeExpired => 'কোদ অসিগী মতম লোইরে। অনৌবা কোদ নিজবিয়ু।';
 
   @override
   String get otpNewCodeSent =>
-      'New code sent. Use the one in the latest message; earlier codes no longer work.';
+      'অনৌবা কোদ থারে। খ্বাইদগী অনৌবা মেসেজগী কোদ শিজিন্নৌ; মমাংগী কোদশিং হৌজিক থবক তৌরোই।';
 }

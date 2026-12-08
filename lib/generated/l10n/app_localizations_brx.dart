@@ -1768,30 +1768,29 @@ class AppLocalizationsBrx extends AppLocalizations {
   String get chatQrWaitFewMinutes => 'Please wait a few minutes';
 
   @override
-  String get loginPhoneHint => '10-digit mobile number';
+  String get loginPhoneHint => '10 अंकनि मबाइल नामबार';
 
   @override
-  String get invalidPhone => 'Enter a valid 10-digit mobile number';
+  String get invalidPhone => 'थार 10 अंकनि मबाइल नामबार दा';
 
   @override
-  String get useEmailInstead => 'Use email instead';
+  String get useEmailInstead => 'बेनि सोलायाव इमेइल बाहाय';
 
   @override
-  String get useMobileInstead => 'Use mobile number instead';
+  String get useMobileInstead => 'बेनि सोलायाव मबाइल नामबार बाहाय';
 
   @override
   String otpSentBySms(String target) {
-    return 'Enter the 6-digit code we sent by SMS to $target';
+    return '$target आव SMS जों दैथाय होनाय 6 अंकनि कड दा';
   }
 
   @override
-  String get otpWrongCode =>
-      'That code isn\'t right. Check the latest message and try again.';
+  String get otpWrongCode => 'बे कडआ गोरोन्थि। गोदान मेसेजखौ नाय आरो फिन नाजा।';
 
   @override
-  String get otpCodeExpired => 'That code has expired. Request a new one.';
+  String get otpCodeExpired => 'बे कडनि समआ जोबबाय। गोदान कड बे।';
 
   @override
   String get otpNewCodeSent =>
-      'New code sent. Use the one in the latest message; earlier codes no longer work.';
+      'गोदान कड दैथाय होबाय। गोदान मेसेजनि कडखौ बाहाय; सिगांनि कडफोरा दानो खामानि मावा।';
 }

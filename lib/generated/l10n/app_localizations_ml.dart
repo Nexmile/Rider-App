@@ -1769,30 +1769,30 @@ class AppLocalizationsMl extends AppLocalizations {
   String get chatQrWaitFewMinutes => 'Please wait a few minutes';
 
   @override
-  String get loginPhoneHint => '10-digit mobile number';
+  String get loginPhoneHint => '10 അക്ക മൊബൈൽ നമ്പർ';
 
   @override
-  String get invalidPhone => 'Enter a valid 10-digit mobile number';
+  String get invalidPhone => 'സാധുവായ 10 അക്ക മൊബൈൽ നമ്പർ നൽകുക';
 
   @override
-  String get useEmailInstead => 'Use email instead';
+  String get useEmailInstead => 'പകരം ഇമെയിൽ ഉപയോഗിക്കുക';
 
   @override
-  String get useMobileInstead => 'Use mobile number instead';
+  String get useMobileInstead => 'പകരം മൊബൈൽ നമ്പർ ഉപയോഗിക്കുക';
 
   @override
   String otpSentBySms(String target) {
-    return 'Enter the 6-digit code we sent by SMS to $target';
+    return '$target ലേക്ക് SMS വഴി അയച്ച 6 അക്ക കോഡ് നൽകുക';
   }
 
   @override
   String get otpWrongCode =>
-      'That code isn\'t right. Check the latest message and try again.';
+      'ഈ കോഡ് തെറ്റാണ്. ഏറ്റവും പുതിയ മെസേജ് പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.';
 
   @override
-  String get otpCodeExpired => 'That code has expired. Request a new one.';
+  String get otpCodeExpired => 'ഈ കോഡ് കാലഹരണപ്പെട്ടു. പുതിയത് ആവശ്യപ്പെടുക.';
 
   @override
   String get otpNewCodeSent =>
-      'New code sent. Use the one in the latest message; earlier codes no longer work.';
+      'പുതിയ കോഡ് അയച്ചിട്ടുണ്ട്. ഏറ്റവും പുതിയ മെസേജിലെ കോഡ് ഉപയോഗിക്കുക; മുൻ കോഡുകൾ ഇനി പ്രവർത്തിക്കില്ല.';
 }

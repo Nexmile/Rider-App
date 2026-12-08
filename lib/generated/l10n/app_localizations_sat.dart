@@ -1766,30 +1766,31 @@ class AppLocalizationsSat extends AppLocalizations {
   String get chatQrWaitFewMinutes => 'Please wait a few minutes';
 
   @override
-  String get loginPhoneHint => '10-digit mobile number';
+  String get loginPhoneHint => '10 ᱮᱞ ᱢᱚᱵᱟᱭᱤᱞ ᱱᱟᱢᱵᱟᱨ';
 
   @override
-  String get invalidPhone => 'Enter a valid 10-digit mobile number';
+  String get invalidPhone => 'ᱴᱷᱤᱠ 10 ᱮᱞ ᱢᱚᱵᱟᱭᱤᱞ ᱱᱟᱢᱵᱟᱨ ᱚᱞ ᱢᱮ';
 
   @override
-  String get useEmailInstead => 'Use email instead';
+  String get useEmailInstead => 'ᱢᱚᱵᱟᱭᱤᱞ ᱱᱟᱢᱵᱟᱨ ᱵᱚᱫᱚᱞ ᱛᱮ ᱤᱢᱮᱞ ᱵᱮᱵᱷᱟᱨ ᱢᱮ';
 
   @override
-  String get useMobileInstead => 'Use mobile number instead';
+  String get useMobileInstead => 'ᱤᱢᱮᱞ ᱵᱚᱫᱚᱞ ᱛᱮ ᱢᱚᱵᱟᱭᱤᱞ ᱱᱟᱢᱵᱟᱨ ᱵᱮᱵᱷᱟᱨ ᱢᱮ';
 
   @override
   String otpSentBySms(String target) {
-    return 'Enter the 6-digit code we sent by SMS to $target';
+    return '$target ᱛᱮ SMS ᱦᱚᱛᱮᱛᱮ ᱠᱩᱞ ᱟᱠᱟᱱ 6 ᱮᱞ ᱠᱳᱰ ᱚᱞ ᱢᱮ';
   }
 
   @override
   String get otpWrongCode =>
-      'That code isn\'t right. Check the latest message and try again.';
+      'ᱱᱚᱶᱟ ᱠᱳᱰ ᱵᱟᱝ ᱴᱷᱤᱠᱟ᱾ ᱢᱩᱪᱟᱹᱫ ᱢᱮᱥᱮᱡ ᱧᱮᱞ ᱠᱟᱛᱮ ᱫᱩᱦᱲᱟᱹ ᱠᱩᱨᱩᱢᱩᱴᱩ ᱢᱮ᱾';
 
   @override
-  String get otpCodeExpired => 'That code has expired. Request a new one.';
+  String get otpCodeExpired =>
+      'ᱱᱚᱶᱟ ᱠᱳᱰ ᱨᱮᱭᱟᱜ ᱚᱠᱛᱚ ᱪᱟᱵᱟ ᱮᱱᱟ᱾ ᱱᱟᱶᱟ ᱠᱳᱰ ᱢᱟᱹᱜ ᱢᱮ᱾';
 
   @override
   String get otpNewCodeSent =>
-      'New code sent. Use the one in the latest message; earlier codes no longer work.';
+      'ᱱᱟᱶᱟ ᱠᱳᱰ ᱠᱩᱞ ᱮᱱᱟ᱾ ᱢᱩᱪᱟᱹᱫ ᱢᱮᱥᱮᱡ ᱨᱮᱭᱟᱜ ᱠᱳᱰ ᱵᱮᱵᱷᱟᱨ ᱢᱮ᱾ ᱢᱟᱲᱟᱝ ᱠᱳᱰ ᱫᱚ ᱱᱤᱛᱚᱜ ᱵᱟᱝ ᱠᱟᱹᱢᱤᱭᱟ᱾';
 }

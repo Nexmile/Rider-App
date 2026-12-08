@@ -1768,30 +1768,30 @@ class AppLocalizationsOr extends AppLocalizations {
   String get chatQrWaitFewMinutes => 'Please wait a few minutes';
 
   @override
-  String get loginPhoneHint => '10-digit mobile number';
+  String get loginPhoneHint => '10 ଅଙ୍କର ମୋବାଇଲ ନମ୍ବର';
 
   @override
-  String get invalidPhone => 'Enter a valid 10-digit mobile number';
+  String get invalidPhone => 'ସଠିକ 10 ଅଙ୍କର ମୋବାଇଲ ନମ୍ବର ଦିଅନ୍ତୁ';
 
   @override
-  String get useEmailInstead => 'Use email instead';
+  String get useEmailInstead => 'ଏହା ବଦଳରେ ଇମେଲ ବ୍ୟବହାର କରନ୍ତୁ';
 
   @override
-  String get useMobileInstead => 'Use mobile number instead';
+  String get useMobileInstead => 'ଏହା ବଦଳରେ ମୋବାଇଲ ନମ୍ବର ବ୍ୟବହାର କରନ୍ତୁ';
 
   @override
   String otpSentBySms(String target) {
-    return 'Enter the 6-digit code we sent by SMS to $target';
+    return '$target କୁ SMS ଦ୍ୱାରା ପଠାଯାଇଥିବା 6 ଅଙ୍କର କୋଡ ଦିଅନ୍ତୁ';
   }
 
   @override
   String get otpWrongCode =>
-      'That code isn\'t right. Check the latest message and try again.';
+      'ଏହି କୋଡ ଭୁଲ। ସବୁଠୁ ନୂଆ ମେସେଜ ଯାଞ୍ଚ କରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।';
 
   @override
-  String get otpCodeExpired => 'That code has expired. Request a new one.';
+  String get otpCodeExpired => 'ଏହି କୋଡର ମିଆଦ ସରିଯାଇଛି। ନୂଆ କୋଡ ମାଗନ୍ତୁ।';
 
   @override
   String get otpNewCodeSent =>
-      'New code sent. Use the one in the latest message; earlier codes no longer work.';
+      'ନୂଆ କୋଡ ପଠାଯାଇଛି। ସବୁଠୁ ନୂଆ ମେସେଜର କୋଡ ବ୍ୟବହାର କରନ୍ତୁ; ପୁରୁଣା କୋଡ ଆଉ କାମ କରିବ ନାହିଁ।';
 }

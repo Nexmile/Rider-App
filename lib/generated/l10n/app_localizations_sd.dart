@@ -1763,30 +1763,30 @@ class AppLocalizationsSd extends AppLocalizations {
   String get chatQrWaitFewMinutes => 'Please wait a few minutes';
 
   @override
-  String get loginPhoneHint => '10-digit mobile number';
+  String get loginPhoneHint => '10 عددن جو موبائل نمبر';
 
   @override
-  String get invalidPhone => 'Enter a valid 10-digit mobile number';
+  String get invalidPhone => 'صحيح 10 عددن جو موبائل نمبر داخل ڪريو';
 
   @override
-  String get useEmailInstead => 'Use email instead';
+  String get useEmailInstead => 'ان جي بدران اي ميل استعمال ڪريو';
 
   @override
-  String get useMobileInstead => 'Use mobile number instead';
+  String get useMobileInstead => 'ان جي بدران موبائل نمبر استعمال ڪريو';
 
   @override
   String otpSentBySms(String target) {
-    return 'Enter the 6-digit code we sent by SMS to $target';
+    return '$target تي SMS ذريعي موڪليل 6 عددن جو ڪوڊ داخل ڪريو';
   }
 
   @override
   String get otpWrongCode =>
-      'That code isn\'t right. Check the latest message and try again.';
+      'هي ڪوڊ صحيح ناهي. تازو ميسيج چيڪ ڪري ٻيهر ڪوشش ڪريو.';
 
   @override
-  String get otpCodeExpired => 'That code has expired. Request a new one.';
+  String get otpCodeExpired => 'هن ڪوڊ جي مدت ختم ٿي وئي آهي. نئون ڪوڊ گهرو.';
 
   @override
   String get otpNewCodeSent =>
-      'New code sent. Use the one in the latest message; earlier codes no longer work.';
+      'نئون ڪوڊ موڪليو ويو آهي. تازي ميسيج وارو ڪوڊ استعمال ڪريو؛ پراڻا ڪوڊ هاڻي ڪم نه ڪندا.';
 }

@@ -1760,30 +1760,30 @@ class AppLocalizationsKok extends AppLocalizations {
   String get chatQrWaitFewMinutes => 'Please wait a few minutes';
 
   @override
-  String get loginPhoneHint => '10-digit mobile number';
+  String get loginPhoneHint => '10 आंकड्यांचो मोबायल क्रमांक';
 
   @override
-  String get invalidPhone => 'Enter a valid 10-digit mobile number';
+  String get invalidPhone => 'योग्य 10 आंकड्यांचो मोबायल क्रमांक घालात';
 
   @override
-  String get useEmailInstead => 'Use email instead';
+  String get useEmailInstead => 'ताच्या बदला ईमेल वापरात';
 
   @override
-  String get useMobileInstead => 'Use mobile number instead';
+  String get useMobileInstead => 'ताच्या बदला मोबायल क्रमांक वापरात';
 
   @override
   String otpSentBySms(String target) {
-    return 'Enter the 6-digit code we sent by SMS to $target';
+    return '$target हाका SMS वरवीं धाडिल्लो 6 आंकड्यांचो कोड घालात';
   }
 
   @override
   String get otpWrongCode =>
-      'That code isn\'t right. Check the latest message and try again.';
+      'हो कोड चुकीचो आसा. हालींचो मेसेज तपासात आनी परत यत्न करात.';
 
   @override
-  String get otpCodeExpired => 'That code has expired. Request a new one.';
+  String get otpCodeExpired => 'ह्या कोडाची मुजत सोंपली. नवो कोड मागात.';
 
   @override
   String get otpNewCodeSent =>
-      'New code sent. Use the one in the latest message; earlier codes no longer work.';
+      'नवो कोड धाडला. हालींच्या मेसेजांतलो कोड वापरात; आदले कोड आतां चलचे नात.';
 }

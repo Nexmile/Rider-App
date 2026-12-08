@@ -1766,30 +1766,31 @@ class AppLocalizationsDoi extends AppLocalizations {
   String get chatQrWaitFewMinutes => 'Please wait a few minutes';
 
   @override
-  String get loginPhoneHint => '10-digit mobile number';
+  String get loginPhoneHint => '10 अंकें दा मोबाइल नंबर';
 
   @override
-  String get invalidPhone => 'Enter a valid 10-digit mobile number';
+  String get invalidPhone => 'सही 10 अंकें दा मोबाइल नंबर पाओ';
 
   @override
-  String get useEmailInstead => 'Use email instead';
+  String get useEmailInstead => 'इसदी जगह ईमेल बरतो';
 
   @override
-  String get useMobileInstead => 'Use mobile number instead';
+  String get useMobileInstead => 'इसदी जगह मोबाइल नंबर बरतो';
 
   @override
   String otpSentBySms(String target) {
-    return 'Enter the 6-digit code we sent by SMS to $target';
+    return '$target पर SMS राहें भेजे दा 6 अंकें दा कोड पाओ';
   }
 
   @override
   String get otpWrongCode =>
-      'That code isn\'t right. Check the latest message and try again.';
+      'एह् कोड सही नेईं ऐ। ताज़ा मैसेज जांचो ते फ्ही कोशिश करो।';
 
   @override
-  String get otpCodeExpired => 'That code has expired. Request a new one.';
+  String get otpCodeExpired =>
+      'इस कोड दी मियाद खत्म होई गेई ऐ। नमां कोड मंगाओ।';
 
   @override
   String get otpNewCodeSent =>
-      'New code sent. Use the one in the latest message; earlier codes no longer work.';
+      'नमां कोड भेजी दित्ता गेदा ऐ। ताज़ा मैसेज आह्ला कोड बरतो; पुराने कोड हुन कम्म नेईं करदे।';
 }

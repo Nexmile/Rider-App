@@ -1759,30 +1759,30 @@ class AppLocalizationsMr extends AppLocalizations {
   String get chatQrWaitFewMinutes => 'Please wait a few minutes';
 
   @override
-  String get loginPhoneHint => '10-digit mobile number';
+  String get loginPhoneHint => '10 अंकी मोबाइल क्रमांक';
 
   @override
-  String get invalidPhone => 'Enter a valid 10-digit mobile number';
+  String get invalidPhone => 'वैध 10 अंकी मोबाइल क्रमांक टाका';
 
   @override
-  String get useEmailInstead => 'Use email instead';
+  String get useEmailInstead => 'त्याऐवजी ईमेल वापरा';
 
   @override
-  String get useMobileInstead => 'Use mobile number instead';
+  String get useMobileInstead => 'त्याऐवजी मोबाइल क्रमांक वापरा';
 
   @override
   String otpSentBySms(String target) {
-    return 'Enter the 6-digit code we sent by SMS to $target';
+    return '$target वर SMS द्वारे पाठवलेला 6 अंकी कोड टाका';
   }
 
   @override
   String get otpWrongCode =>
-      'That code isn\'t right. Check the latest message and try again.';
+      'हा कोड चुकीचा आहे. सर्वात नवीन मेसेज तपासा आणि पुन्हा प्रयत्न करा.';
 
   @override
-  String get otpCodeExpired => 'That code has expired. Request a new one.';
+  String get otpCodeExpired => 'या कोडची मुदत संपली आहे. नवीन कोड मागवा.';
 
   @override
   String get otpNewCodeSent =>
-      'New code sent. Use the one in the latest message; earlier codes no longer work.';
+      'नवीन कोड पाठवला आहे. सर्वात नवीन मेसेजमधील कोड वापरा; आधीचे कोड आता चालणार नाहीत.';
 }

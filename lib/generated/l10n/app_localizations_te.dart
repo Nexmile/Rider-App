@@ -1766,30 +1766,30 @@ class AppLocalizationsTe extends AppLocalizations {
   String get chatQrWaitFewMinutes => 'Please wait a few minutes';
 
   @override
-  String get loginPhoneHint => '10-digit mobile number';
+  String get loginPhoneHint => '10 అంకెల మొబైల్ నంబర్';
 
   @override
-  String get invalidPhone => 'Enter a valid 10-digit mobile number';
+  String get invalidPhone => 'సరైన 10 అంకెల మొబైల్ నంబర్ నమోదు చేయండి';
 
   @override
-  String get useEmailInstead => 'Use email instead';
+  String get useEmailInstead => 'బదులుగా ఇమెయిల్ వాడండి';
 
   @override
-  String get useMobileInstead => 'Use mobile number instead';
+  String get useMobileInstead => 'బదులుగా మొబైల్ నంబర్ వాడండి';
 
   @override
   String otpSentBySms(String target) {
-    return 'Enter the 6-digit code we sent by SMS to $target';
+    return '$target కు SMS ద్వారా పంపిన 6 అంకెల కోడ్‌ను నమోదు చేయండి';
   }
 
   @override
   String get otpWrongCode =>
-      'That code isn\'t right. Check the latest message and try again.';
+      'ఈ కోడ్ తప్పు. తాజా మెసేజ్‌ను తనిఖీ చేసి మళ్ళీ ప్రయత్నించండి.';
 
   @override
-  String get otpCodeExpired => 'That code has expired. Request a new one.';
+  String get otpCodeExpired => 'ఈ కోడ్ గడువు ముగిసింది. కొత్తది కోరండి.';
 
   @override
   String get otpNewCodeSent =>
-      'New code sent. Use the one in the latest message; earlier codes no longer work.';
+      'కొత్త కోడ్ పంపబడింది. తాజా మెసేజ్‌లోని కోడ్‌ను వాడండి; పాత కోడ్‌లు ఇక పనిచేయవు.';
 }

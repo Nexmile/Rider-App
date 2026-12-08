@@ -1783,30 +1783,31 @@ class AppLocalizationsTa extends AppLocalizations {
   String get chatQrWaitFewMinutes => 'Please wait a few minutes';
 
   @override
-  String get loginPhoneHint => '10-digit mobile number';
+  String get loginPhoneHint => '10 இலக்க கைபேசி எண்';
 
   @override
-  String get invalidPhone => 'Enter a valid 10-digit mobile number';
+  String get invalidPhone => 'சரியான 10 இலக்க கைபேசி எண்ணை உள்ளிடவும்';
 
   @override
-  String get useEmailInstead => 'Use email instead';
+  String get useEmailInstead => 'அதற்குப் பதிலாக மின்னஞ்சலைப் பயன்படுத்து';
 
   @override
-  String get useMobileInstead => 'Use mobile number instead';
+  String get useMobileInstead => 'அதற்குப் பதிலாக கைபேசி எண்ணைப் பயன்படுத்து';
 
   @override
   String otpSentBySms(String target) {
-    return 'Enter the 6-digit code we sent by SMS to $target';
+    return '$target க்கு SMS மூலம் அனுப்பிய 6 இலக்கக் குறியீட்டை உள்ளிடவும்';
   }
 
   @override
   String get otpWrongCode =>
-      'That code isn\'t right. Check the latest message and try again.';
+      'இந்தக் குறியீடு தவறானது. சமீபத்திய மெசேஜைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.';
 
   @override
-  String get otpCodeExpired => 'That code has expired. Request a new one.';
+  String get otpCodeExpired =>
+      'இந்தக் குறியீடு காலாவதியாகிவிட்டது. புதியதைக் கோரவும்.';
 
   @override
   String get otpNewCodeSent =>
-      'New code sent. Use the one in the latest message; earlier codes no longer work.';
+      'புதிய குறியீடு அனுப்பப்பட்டது. சமீபத்திய மெசேஜில் உள்ள குறியீட்டைப் பயன்படுத்தவும்; முந்தைய குறியீடுகள் இனி வேலை செய்யாது.';
 }
