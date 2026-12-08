@@ -56,6 +56,13 @@ To point the app at another server, use `--dart-define=NEXMILE_API_BASE_URL=http
   New and redesigned screens use it. The older `core/theme` is still imported by the screens carried over from the customer app (sign-in, language) and by some order and navigation files.
 - **Font:** Plus Jakarta Sans.
 
+## Signing in
+
+- OTP sign-in, mobile number first (code by SMS through MSG91 on the server), with "Use email instead". The request carries `intended_role: rider`.
+- Email and phone are separate accounts on the server.
+- The OTP screen says "expired, request a new one" after 5 wrong tries or `expires_in`, and says to use the newest message after a resend.
+- The phone rules (`^[6-9]\d{9}$`, limits) are in the customer app's `docs/API.md`.
+
 ## Who may work
 
 `RiderController` decides which screen a rider sees:

@@ -42,6 +42,21 @@ class _LoginScreenState extends State<LoginScreen> {
 
   AuthFailure? _failure;
 
+  /// Email rather than the mobile number the field starts with. Riders sign
+  /// in by phone; email stays for the accounts that were made with it, which
+  /// the server keeps separate from phone ones.
+  bool _byEmail = false;
+
+  void _switchChannel() {
+    FocusScope.of(context).unfocus();
+    _formKey.currentState?.reset();
+    _input.clear();
+    setState(() {
+      _byEmail = !_byEmail;
+      _failure = null;
+    });
+  }
+
   @override
   void dispose() {
     _input.dispose();
@@ -150,20 +165,56 @@ class _LoginScreenState extends State<LoginScreen> {
                                   key: _formKey,
                                   child: AutofillGroup(
                                     child: AuthTextField(
-                                      label: l10n.emailOrPhoneLabel,
+                                      // A fresh field per channel, so the
+                                      // keyboard and autofill change with it.
+                                      key: ValueKey<String>(
+                                        _byEmail ? 'login-email' : 'login-phone',
+                                      ),
+                                      label: _byEmail
+                                          ? l10n.emailLabel
+                                          : l10n.mobileLabel,
                                       controller: _input,
-                                      hint: l10n.emailOrPhoneHint,
-                                      prefixIcon: Icons.person_outline_rounded,
-                                      keyboardType: TextInputType.emailAddress,
+                                      hint: _byEmail
+                                          ? l10n.loginEmailHint
+                                          : l10n.loginPhoneHint,
+                                      prefixIcon: _byEmail
+                                          ? Icons.mail_outline_rounded
+                                          : Icons.phone_iphone_rounded,
+                                      keyboardType: _byEmail
+                                          ? TextInputType.emailAddress
+                                          : TextInputType.phone,
+                                      // A pasted "+91 98765-43210" is fine:
+                                      // only the ten digits are sent.
+                                      inputFormatters: _byEmail
+                                          ? null
+                                          : <TextInputFormatter>[
+                                              FilteringTextInputFormatter.allow(
+                                                RegExp(r'[0-9+\s\-]'),
+                                              ),
+                                              LengthLimitingTextInputFormatter(
+                                                16,
+                                              ),
+                                            ],
                                       textInputAction: TextInputAction.done,
-                                      autofillHints: const <String>[
-                                        AutofillHints.email,
+                                      autofillHints: <String>[
+                                        if (_byEmail)
+                                          AutofillHints.email
+                                        else
+                                          AutofillHints.telephoneNumber,
                                       ],
                                       enabled: !isBusy,
-                                      validator: (String? value) =>
-                                          LoginIdentifier.tryParse(value) == null
-                                              ? l10n.invalidEmailOrPhone
-                                              : null,
+                                      validator: (String? value) {
+                                        final LoginIdentifier? id =
+                                            LoginIdentifier.tryParse(value);
+                                        if (_byEmail) {
+                                          return id != null && id.isEmail
+                                              ? null
+                                              : l10n.invalidEmail;
+                                        }
+                                        return id != null && id.isPhone
+                                            ? null
+                                            : l10n.invalidPhone;
+                                      },
                                       onSubmitted: (_) => isBusy ? null : _submit(),
                                       onChanged: (_) {
                                         if (_failure != null) {
@@ -177,7 +228,18 @@ class _LoginScreenState extends State<LoginScreen> {
                                   const SizedBox(height: 14),
                                   AuthErrorBanner(message: _failure!.message(l10n)),
                                 ],
-                                const SizedBox(height: 8),
+                                Align(
+                                  alignment: AlignmentDirectional.centerEnd,
+                                  child: TextButton(
+                                    key: const ValueKey<String>('login-switch'),
+                                    onPressed: isBusy ? null : _switchChannel,
+                                    child: Text(
+                                      _byEmail
+                                          ? l10n.useMobileInstead
+                                          : l10n.useEmailInstead,
+                                    ),
+                                  ),
+                                ),
                                 _LanguageRow(
                                   language: language,
                                   action: l10n.changeLanguage,
