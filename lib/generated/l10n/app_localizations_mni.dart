@@ -1792,41 +1792,42 @@ class AppLocalizationsMni extends AppLocalizations {
       'ওর্দর অসিগীদমক অনৌবা ডেলিভরি পার্তনর অমা খল্লে।';
 
   @override
-  String get deleteAccount => 'Delete account';
+  String get deleteAccount => 'ꯑꯦꯀꯥꯎꯟꯠ ꯃꯨꯠꯊꯠꯂꯨ';
 
   @override
-  String get deleteAccountTitle => 'Delete your account?';
+  String get deleteAccountTitle => 'ꯑꯗꯣꯝꯒꯤ ꯑꯦꯀꯥꯎꯟꯠ ꯃꯨꯠꯊꯠꯀꯗ꯭ꯔꯥ?';
 
   @override
-  String get accountDeleted => 'Your account has been deleted';
+  String get accountDeleted => 'ꯑꯗꯣꯝꯒꯤ ꯑꯦꯀꯥꯎꯟꯠ ꯃꯨꯠꯊꯠꯂꯦ';
 
   @override
-  String get closeLabel => 'Close';
+  String get closeLabel => 'ꯂꯣꯅꯁꯤꯜꯂꯨ';
 
   @override
-  String get deleteAccountChecking => 'Checking your account…';
+  String get deleteAccountChecking => 'নহাক্কী একাউন্ট চেক তৌরি…';
 
   @override
-  String get deleteAccountBlockedTitle => 'You can\'t delete your account yet';
+  String get deleteAccountBlockedTitle =>
+      'নহাক্কী একাউন্ট হৌজিক মুত্থৎপা ঙম্দ্রি';
 
   @override
   String get deleteAccountBlockedBody =>
-      'Sort these out first, then try again. None of them is permanent.';
+      'অহানবদা মসিশিং সেম্দোকউ, মতুংদা অমুক হন্না হোৎনবিয়ু। মসিশিং অমত্তা মতম পুম্বগীদমক নত্তে।';
 
   @override
   String get deleteAccountPermanent =>
-      'This can\'t be undone. You\'ll go off duty and be signed out on every phone, and your name, phone, email and preferences will be deleted.';
+      'মসি অমুক হন্না হল্লকপা ঙম্লোই। নহাক অফলাইন ওইগনি অমসুং ফোন খুদিংমক্তগী সাইন আউট ওইগনি। নহাক্কী মিং, মোবাইল নম্বর, ইমেল অমসুং অপাম্বশিং মুত্থৎকনি।';
 
   @override
   String deleteAccountForfeit(String amount) {
-    return '$amount in your Nexmile wallet will be lost. Wallet money can\'t be paid out to a bank.';
+    return 'নহাক্কী Nexmile ৱালেৎতা লৈরিবা $amount মাংগনি। ৱালেৎকী সেন্ফম বেঙ্কতা থাবা ঙম্দে।';
   }
 
   @override
   String deleteAccountForfeitConfirm(String amount) {
-    return 'I understand I\'ll lose $amount';
+    return '$amount মাংগনি হায়বা ঐনা খঙই';
   }
 
   @override
-  String get deleteAccountKept => 'We keep, as the law requires:';
+  String get deleteAccountKept => 'আইনগী মতুং ইন্না ঐখোয়না মসিশিং থম্মি:';
 }

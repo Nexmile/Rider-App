@@ -1799,41 +1799,41 @@ class AppLocalizationsSat extends AppLocalizations {
       'ᱱᱚᱶᱟ ᱚᱰᱟᱨ ᱞᱟᱹᱜᱤᱫ ᱱᱟᱶᱟ ᱰᱮᱞᱤᱵᱷᱟᱨᱤ ᱥᱟᱣᱛᱟ ᱴᱷᱤᱠ ᱦᱩᱭ ᱮᱱᱟ᱾';
 
   @override
-  String get deleteAccount => 'Delete account';
+  String get deleteAccount => 'ᱠᱷᱟᱛᱟ ᱢᱮᱴᱟᱣ ᱢᱮ';
 
   @override
-  String get deleteAccountTitle => 'Delete your account?';
+  String get deleteAccountTitle => 'ᱟᱢᱟᱜ ᱠᱷᱟᱛᱟ ᱢᱮᱴᱟᱣᱟ?';
 
   @override
-  String get accountDeleted => 'Your account has been deleted';
+  String get accountDeleted => 'ᱟᱢᱟᱜ ᱠᱷᱟᱛᱟ ᱢᱮᱴᱟᱣ ᱮᱱᱟ';
 
   @override
-  String get closeLabel => 'Close';
+  String get closeLabel => 'ᱵᱚᱸᱫᱚ ᱢᱮ';
 
   @override
-  String get deleteAccountChecking => 'Checking your account…';
+  String get deleteAccountChecking => 'ᱟᱢᱟᱜ ᱠᱷᱟᱛᱟ ᱧᱮᱞ ᱚᱜ ᱠᱟᱱᱟ…';
 
   @override
-  String get deleteAccountBlockedTitle => 'You can\'t delete your account yet';
+  String get deleteAccountBlockedTitle => 'ᱟᱢᱟᱜ ᱠᱷᱟᱛᱟ ᱦᱟᱲᱮ ᱵᱟᱝ ᱢᱮᱴᱟᱣ ᱫᱟᱲᱮᱭᱟᱜᱼᱟ';
 
   @override
   String get deleteAccountBlockedBody =>
-      'Sort these out first, then try again. None of them is permanent.';
+      'ᱯᱩᱭᱞᱩ ᱱᱚᱶᱟ ᱠᱚ ᱴᱷᱤᱠ ᱢᱮ, ᱛᱟᱭᱚᱢ ᱛᱮ ᱫᱩᱦᱲᱟᱹ ᱠᱩᱨᱩᱢᱩᱴᱩ ᱢᱮ᱾ ᱱᱚᱶᱟ ᱠᱚ ᱫᱚ ᱡᱚᱛᱚ ᱚᱠᱛᱚ ᱞᱟᱹᱜᱤᱫ ᱵᱟᱝ ᱠᱟᱱᱟ᱾';
 
   @override
   String get deleteAccountPermanent =>
-      'This can\'t be undone. You\'ll go off duty and be signed out on every phone, and your name, phone, email and preferences will be deleted.';
+      'ᱱᱚᱶᱟ ᱫᱚ ᱫᱩᱦᱲᱟᱹ ᱨᱩᱣᱟᱲ ᱵᱟᱝ ᱫᱟᱲᱮᱭᱟᱜᱼᱟ᱾ ᱟᱢ ᱚᱯᱷᱞᱟᱭᱤᱱ ᱦᱩᱭᱩᱜᱼᱟᱢ, ᱡᱚᱛᱚ ᱯᱷᱳᱱ ᱠᱷᱚᱱ ᱥᱟᱭᱤᱱ ᱟᱩᱴ ᱦᱩᱭᱩᱜᱼᱟᱢ, ᱟᱨ ᱟᱢᱟᱜ ᱧᱩᱛᱩᱢ, ᱢᱚᱵᱟᱭᱤᱞ ᱱᱟᱢᱵᱟᱨ, ᱤᱢᱮᱞ ᱟᱨ ᱵᱟᱪᱷᱟᱣ ᱠᱚ ᱢᱮᱴᱟᱣᱚᱜᱼᱟ᱾';
 
   @override
   String deleteAccountForfeit(String amount) {
-    return '$amount in your Nexmile wallet will be lost. Wallet money can\'t be paid out to a bank.';
+    return 'ᱟᱢᱟᱜ Nexmile ᱣᱟᱞᱮᱴ ᱨᱮ ᱢᱮᱱᱟᱜ $amount ᱟᱫᱚᱜᱼᱟ᱾ ᱣᱟᱞᱮᱴ ᱨᱮᱭᱟᱜ ᱴᱟᱠᱟ ᱵᱮᱝᱠ ᱛᱮ ᱵᱟᱝ ᱠᱩᱞ ᱫᱟᱲᱮᱭᱟᱜᱼᱟ᱾';
   }
 
   @override
   String deleteAccountForfeitConfirm(String amount) {
-    return 'I understand I\'ll lose $amount';
+    return 'ᱤᱧ ᱵᱩᱡᱷᱟᱹᱣ ᱮᱫᱟᱹᱧ ᱡᱮ $amount ᱤᱧᱟᱜ ᱟᱫᱚᱜᱼᱟ';
   }
 
   @override
-  String get deleteAccountKept => 'We keep, as the law requires:';
+  String get deleteAccountKept => 'ᱟᱹᱭᱤᱱ ᱞᱮᱠᱟᱛᱮ ᱟᱞᱮ ᱱᱚᱶᱟ ᱠᱚ ᱫᱚᱦᱚ ᱟᱞᱮᱭᱟ:';
 }

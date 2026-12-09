@@ -1798,41 +1798,42 @@ class AppLocalizationsSa extends AppLocalizations {
       'अस्य आदेशस्य कृते नवीनः प्रापणसहभागी नियुक्तः।';
 
   @override
-  String get deleteAccount => 'Delete account';
+  String get deleteAccount => 'खातं लोपयतु';
 
   @override
-  String get deleteAccountTitle => 'Delete your account?';
+  String get deleteAccountTitle => 'भवतः खातं लोप्यताम्?';
 
   @override
-  String get accountDeleted => 'Your account has been deleted';
+  String get accountDeleted => 'भवतः खातं लोपितम्';
 
   @override
-  String get closeLabel => 'Close';
+  String get closeLabel => 'पिदधातु';
 
   @override
-  String get deleteAccountChecking => 'Checking your account…';
+  String get deleteAccountChecking => 'भवतः खातं परीक्ष्यते…';
 
   @override
-  String get deleteAccountBlockedTitle => 'You can\'t delete your account yet';
+  String get deleteAccountBlockedTitle =>
+      'भवतः खातम् अद्यापि लोपयितुं न शक्यते';
 
   @override
   String get deleteAccountBlockedBody =>
-      'Sort these out first, then try again. None of them is permanent.';
+      'प्रथमम् एतेषां समाधानं करोतु, ततः पुनः प्रयत्नं करोतु। एतेषु किमपि स्थायि नास्ति।';
 
   @override
   String get deleteAccountPermanent =>
-      'This can\'t be undone. You\'ll go off duty and be signed out on every phone, and your name, phone, email and preferences will be deleted.';
+      'इदं पुनः परावर्तयितुं न शक्यते। भवतः स्थितिः ऑफलाइन् भविष्यति, सर्वेभ्यः चलभाषेभ्यः निर्गमनं भविष्यति, भवतः नाम, चलभाषसङ्ख्या, विद्युत्पत्रम् अभिरुचयः च लोपयिष्यन्ते।';
 
   @override
   String deleteAccountForfeit(String amount) {
-    return '$amount in your Nexmile wallet will be lost. Wallet money can\'t be paid out to a bank.';
+    return 'भवतः Nexmile धनकोशे विद्यमानं $amount नष्टं भविष्यति। धनकोशस्य धनम् अधिकोषं प्रति प्रेषयितुं न शक्यते।';
   }
 
   @override
   String deleteAccountForfeitConfirm(String amount) {
-    return 'I understand I\'ll lose $amount';
+    return '$amount मम नष्टं भविष्यति इति अवगच्छामि';
   }
 
   @override
-  String get deleteAccountKept => 'We keep, as the law requires:';
+  String get deleteAccountKept => 'विधिम् अनुसृत्य वयम् एतानि रक्षामः:';
 }

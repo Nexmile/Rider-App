@@ -1800,41 +1800,42 @@ class AppLocalizationsKs extends AppLocalizations {
       'امہِ آرڈرَس آو نوٚو ڈیلیوری پارٹنر مقرر کرنہٕ۔';
 
   @override
-  String get deleteAccount => 'Delete account';
+  String get deleteAccount => 'اکاؤنٹ مِٹٲویو';
 
   @override
-  String get deleteAccountTitle => 'Delete your account?';
+  String get deleteAccountTitle => 'پنُن اکاؤنٹ مِٹٲویو؟';
 
   @override
-  String get accountDeleted => 'Your account has been deleted';
+  String get accountDeleted => 'توٚہنٛد اکاؤنٹ آو مِٹاونہٕ';
 
   @override
-  String get closeLabel => 'Close';
+  String get closeLabel => 'بند کریو';
 
   @override
-  String get deleteAccountChecking => 'Checking your account…';
+  String get deleteAccountChecking => 'توہنٛد اکاؤنٹ چھُ چیک کرنہٕ یِوان…';
 
   @override
-  String get deleteAccountBlockedTitle => 'You can\'t delete your account yet';
+  String get deleteAccountBlockedTitle =>
+      'توہنٛد اکاؤنٹ ہیٚکہِ نہٕ وُنی مِٹِتھ';
 
   @override
   String get deleteAccountBlockedBody =>
-      'Sort these out first, then try again. None of them is permanent.';
+      'گۄڈٕ کٔرِو یِم ٹھیک، پتہٕ کرِو دوبارٕ کوشش۔ یِمَو منٛزٕ چھُ نہٕ کانہہ ہمیشہ خٲطرٕ۔';
 
   @override
   String get deleteAccountPermanent =>
-      'This can\'t be undone. You\'ll go off duty and be signed out on every phone, and your name, phone, email and preferences will be deleted.';
+      'یہ ہیٚکہِ نہٕ واپس پھیرنہٕ یِتھ۔ توہہِ گژھِو آف لائن، ہر فونس پؠٹھٕ گژھِو سائن آؤٹ، تہٕ توہنٛد ناو، موبائل نمبر، ای میل تہٕ پسند ییٚن مِٹاونہٕ۔';
 
   @override
   String deleteAccountForfeit(String amount) {
-    return '$amount in your Nexmile wallet will be lost. Wallet money can\'t be paid out to a bank.';
+    return 'توہنٛدِس Nexmile والیٹس منٛز موجود $amount گژھن ضایع۔ والیٹُک پونسہٕ ہیٚکہِ نہٕ بینکس منٛز سوزنہٕ یِتھ۔';
   }
 
   @override
   String deleteAccountForfeitConfirm(String amount) {
-    return 'I understand I\'ll lose $amount';
+    return 'مےٚ چھُ پتہٕ زِ $amount گژھن ضایع';
   }
 
   @override
-  String get deleteAccountKept => 'We keep, as the law requires:';
+  String get deleteAccountKept => 'قانونٕ کِس مطابق چھِ أسؠ یِم تھاوان:';
 }

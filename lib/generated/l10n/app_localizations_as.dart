@@ -1795,41 +1795,41 @@ class AppLocalizationsAs extends AppLocalizations {
       'এই অৰ্ডাৰটো নতুন ডেলিভাৰী পাৰ্টনাৰক দিয়া হ\'ল।';
 
   @override
-  String get deleteAccount => 'Delete account';
+  String get deleteAccount => 'একাউণ্ট মচক';
 
   @override
-  String get deleteAccountTitle => 'Delete your account?';
+  String get deleteAccountTitle => 'আপোনাৰ একাউণ্ট মচিব নেকি?';
 
   @override
-  String get accountDeleted => 'Your account has been deleted';
+  String get accountDeleted => 'আপোনাৰ একাউণ্ট মচা হ’ল';
 
   @override
-  String get closeLabel => 'Close';
+  String get closeLabel => 'বন্ধ কৰক';
 
   @override
-  String get deleteAccountChecking => 'Checking your account…';
+  String get deleteAccountChecking => 'আপোনাৰ একাউণ্ট পৰীক্ষা কৰি থকা হৈছে…';
 
   @override
-  String get deleteAccountBlockedTitle => 'You can\'t delete your account yet';
+  String get deleteAccountBlockedTitle => 'আপোনাৰ একাউণ্ট এতিয়াই মচিব নোৱাৰি';
 
   @override
   String get deleteAccountBlockedBody =>
-      'Sort these out first, then try again. None of them is permanent.';
+      'প্ৰথমে এইবোৰ সমাধান কৰক, তাৰ পিছত পুনৰ চেষ্টা কৰক। ইয়াৰে কোনোটোৱেই স্থায়ী নহয়।';
 
   @override
   String get deleteAccountPermanent =>
-      'This can\'t be undone. You\'ll go off duty and be signed out on every phone, and your name, phone, email and preferences will be deleted.';
+      'এইটো আৰু ঘূৰাই আনিব নোৱাৰি। আপুনি অফলাইন হ\'ব, প্ৰতিটো ফোনৰ পৰা ছাইন আউট হ\'ব, আৰু আপোনাৰ নাম, মোবাইল নম্বৰ, ইমেইল আৰু পছন্দ মচি পেলোৱা হ\'ব।';
 
   @override
   String deleteAccountForfeit(String amount) {
-    return '$amount in your Nexmile wallet will be lost. Wallet money can\'t be paid out to a bank.';
+    return 'আপোনাৰ Nexmile ৱালেটত থকা $amount আৰু ঘূৰাই নাপাব। ৱালেটৰ টকা বেংকলৈ উলিয়াব নোৱাৰি।';
   }
 
   @override
   String deleteAccountForfeitConfirm(String amount) {
-    return 'I understand I\'ll lose $amount';
+    return 'মই বুজি পাইছোঁ, $amount মই আৰু ঘূৰাই নাপাম';
   }
 
   @override
-  String get deleteAccountKept => 'We keep, as the law requires:';
+  String get deleteAccountKept => 'আইন অনুসৰি আমি এইবোৰ ৰাখোঁ:';
 }

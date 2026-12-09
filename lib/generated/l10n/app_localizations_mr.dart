@@ -1791,41 +1791,41 @@ class AppLocalizationsMr extends AppLocalizations {
       'ही ऑर्डर नवीन डिलिव्हरी पार्टनरला दिली आहे.';
 
   @override
-  String get deleteAccount => 'Delete account';
+  String get deleteAccount => 'खाते हटवा';
 
   @override
-  String get deleteAccountTitle => 'Delete your account?';
+  String get deleteAccountTitle => 'तुमचे खाते हटवायचे?';
 
   @override
-  String get accountDeleted => 'Your account has been deleted';
+  String get accountDeleted => 'तुमचे खाते हटवले गेले';
 
   @override
-  String get closeLabel => 'Close';
+  String get closeLabel => 'बंद करा';
 
   @override
-  String get deleteAccountChecking => 'Checking your account…';
+  String get deleteAccountChecking => 'तुमचे खाते तपासत आहोत…';
 
   @override
-  String get deleteAccountBlockedTitle => 'You can\'t delete your account yet';
+  String get deleteAccountBlockedTitle => 'तुमचे खाते अजून हटवता येणार नाही';
 
   @override
   String get deleteAccountBlockedBody =>
-      'Sort these out first, then try again. None of them is permanent.';
+      'आधी हे सोडवा, मग पुन्हा प्रयत्न करा. यांपैकी काहीही कायमचे नाही.';
 
   @override
   String get deleteAccountPermanent =>
-      'This can\'t be undone. You\'ll go off duty and be signed out on every phone, and your name, phone, email and preferences will be deleted.';
+      'हे पूर्ववत करता येणार नाही. तुम्ही ऑफलाइन व्हाल, प्रत्येक फोनवरून साइन आउट व्हाल, आणि तुमचे नाव, मोबाइल क्रमांक, ईमेल आणि पसंती हटवले जातील.';
 
   @override
   String deleteAccountForfeit(String amount) {
-    return '$amount in your Nexmile wallet will be lost. Wallet money can\'t be paid out to a bank.';
+    return 'तुमच्या Nexmile वॉलेटमधील $amount परत मिळणार नाहीत. वॉलेटमधील पैसे बँकेत काढता येत नाहीत.';
   }
 
   @override
   String deleteAccountForfeitConfirm(String amount) {
-    return 'I understand I\'ll lose $amount';
+    return '$amount मला परत मिळणार नाहीत हे मला समजले आहे';
   }
 
   @override
-  String get deleteAccountKept => 'We keep, as the law requires:';
+  String get deleteAccountKept => 'कायद्यानुसार आम्ही हे ठेवतो:';
 }

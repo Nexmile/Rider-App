@@ -1816,41 +1816,42 @@ class AppLocalizationsTa extends AppLocalizations {
       'இந்த ஆர்டருக்குப் புதிய டெலிவரி பார்ட்னர் நியமிக்கப்பட்டுள்ளார்.';
 
   @override
-  String get deleteAccount => 'Delete account';
+  String get deleteAccount => 'கணக்கை நீக்கு';
 
   @override
-  String get deleteAccountTitle => 'Delete your account?';
+  String get deleteAccountTitle => 'உங்கள் கணக்கை நீக்கவா?';
 
   @override
-  String get accountDeleted => 'Your account has been deleted';
+  String get accountDeleted => 'உங்கள் கணக்கு நீக்கப்பட்டது';
 
   @override
-  String get closeLabel => 'Close';
+  String get closeLabel => 'மூடு';
 
   @override
-  String get deleteAccountChecking => 'Checking your account…';
+  String get deleteAccountChecking => 'உங்கள் கணக்கைச் சரிபார்க்கிறோம்…';
 
   @override
-  String get deleteAccountBlockedTitle => 'You can\'t delete your account yet';
+  String get deleteAccountBlockedTitle =>
+      'உங்கள் கணக்கை இப்போது நீக்க முடியாது';
 
   @override
   String get deleteAccountBlockedBody =>
-      'Sort these out first, then try again. None of them is permanent.';
+      'முதலில் இவற்றைச் சரிசெய்யுங்கள், பிறகு மீண்டும் முயற்சிக்கவும். இவற்றில் எதுவும் நிரந்தரமானது அல்ல.';
 
   @override
   String get deleteAccountPermanent =>
-      'This can\'t be undone. You\'ll go off duty and be signed out on every phone, and your name, phone, email and preferences will be deleted.';
+      'இதைச் செயல்தவிர்க்க முடியாது. நீங்கள் ஆஃப்லைனுக்குச் செல்வீர்கள், எல்லா ஃபோன்களிலிருந்தும் வெளியேற்றப்படுவீர்கள், உங்கள் பெயர், கைபேசி எண், மின்னஞ்சல், விருப்பங்கள் ஆகியவை நீக்கப்படும்.';
 
   @override
   String deleteAccountForfeit(String amount) {
-    return '$amount in your Nexmile wallet will be lost. Wallet money can\'t be paid out to a bank.';
+    return 'உங்கள் Nexmile வாலட்டில் உள்ள $amount இனி திரும்பக் கிடைக்காது. வாலட் பணத்தை வங்கிக்கு மாற்ற முடியாது.';
   }
 
   @override
   String deleteAccountForfeitConfirm(String amount) {
-    return 'I understand I\'ll lose $amount';
+    return '$amount எனக்குத் திரும்பக் கிடைக்காது என்பதைப் புரிந்துகொண்டேன்';
   }
 
   @override
-  String get deleteAccountKept => 'We keep, as the law requires:';
+  String get deleteAccountKept => 'சட்டப்படி நாங்கள் வைத்திருப்பவை:';
 }

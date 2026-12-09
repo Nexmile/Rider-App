@@ -466,5 +466,17 @@
   "otpSentBySms": "{target} पर SMS सँ पठाओल 6 अंकक कोड लिखू",
   "otpWrongCode": "ई कोड सही नहि अछि। नवीनतम मैसेज देखू आ फेर कोशिश करू।",
   "otpCodeExpired": "एहि कोडक समय बीति गेल। नव कोड मंगाबू।",
-  "otpNewCodeSent": "नव कोड पठाओल गेल अछि। नवीनतम मैसेजक कोड प्रयोग करू; पुरान कोड आब काज नहि करत।"
+  "otpNewCodeSent": "नव कोड पठाओल गेल अछि। नवीनतम मैसेजक कोड प्रयोग करू; पुरान कोड आब काज नहि करत।",
+  "chatSystemRiderChanged": "ई ऑर्डर नव डिलीवरी पार्टनर केँ देल गेल अछि।",
+  "deleteAccount": "खाता मेटाउ",
+  "deleteAccountTitle": "अपन खाता मेटाबी?",
+  "accountDeleted": "अहाँक खाता मेटा देल गेल",
+  "closeLabel": "बन्न करू",
+  "deleteAccountChecking": "अहाँक खाता जाँचल जा रहल अछि…",
+  "deleteAccountBlockedTitle": "अहाँक खाता अखन नहि मेटाओल जा सकैत अछि",
+  "deleteAccountBlockedBody": "पहिने ई सब सुलझाउ, फेर कोशिश करू। एहि मे सँ कोनो स्थायी नहि अछि।",
+  "deleteAccountPermanent": "ई वापस नहि भऽ सकैत अछि। अहाँ ऑफलाइन भऽ जाएब, सब फोन सँ साइन आउट भऽ जाएब, आ अहाँक नाम, मोबाइल नंबर, ईमेल आ पसंद मेटा देल जाएत।",
+  "deleteAccountForfeit": "अहाँक Nexmile वॉलेट मे बचल {amount} वापस नहि भेटत। वॉलेटक पाइ बैंक मे नहि पठाओल जा सकैत अछि।",
+  "deleteAccountForfeitConfirm": "हम बुझैत छी जे {amount} हमरा वापस नहि भेटत",
+  "deleteAccountKept": "कानूनक अनुसार हम सब ई राखैत छी:"
 }

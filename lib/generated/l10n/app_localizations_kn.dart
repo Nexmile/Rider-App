@@ -1802,41 +1802,43 @@ class AppLocalizationsKn extends AppLocalizations {
       'ಈ ಆರ್ಡರ್‌ಗೆ ಹೊಸ ಡೆಲಿವರಿ ಪಾರ್ಟನರ್ ಅನ್ನು ನೇಮಿಸಲಾಗಿದೆ.';
 
   @override
-  String get deleteAccount => 'Delete account';
+  String get deleteAccount => 'ಖಾತೆ ಅಳಿಸಿ';
 
   @override
-  String get deleteAccountTitle => 'Delete your account?';
+  String get deleteAccountTitle => 'ನಿಮ್ಮ ಖಾತೆಯನ್ನು ಅಳಿಸಬೇಕೆ?';
 
   @override
-  String get accountDeleted => 'Your account has been deleted';
+  String get accountDeleted => 'ನಿಮ್ಮ ಖಾತೆಯನ್ನು ಅಳಿಸಲಾಗಿದೆ';
 
   @override
-  String get closeLabel => 'Close';
+  String get closeLabel => 'ಮುಚ್ಚು';
 
   @override
-  String get deleteAccountChecking => 'Checking your account…';
+  String get deleteAccountChecking => 'ನಿಮ್ಮ ಖಾತೆಯನ್ನು ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ…';
 
   @override
-  String get deleteAccountBlockedTitle => 'You can\'t delete your account yet';
+  String get deleteAccountBlockedTitle =>
+      'ನಿಮ್ಮ ಖಾತೆಯನ್ನು ಇನ್ನೂ ಅಳಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ';
 
   @override
   String get deleteAccountBlockedBody =>
-      'Sort these out first, then try again. None of them is permanent.';
+      'ಮೊದಲು ಇವುಗಳನ್ನು ಬಗೆಹರಿಸಿ, ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ. ಇವುಗಳಲ್ಲಿ ಯಾವುದೂ ಶಾಶ್ವತವಲ್ಲ.';
 
   @override
   String get deleteAccountPermanent =>
-      'This can\'t be undone. You\'ll go off duty and be signed out on every phone, and your name, phone, email and preferences will be deleted.';
+      'ಇದನ್ನು ಹಿಂತಿರುಗಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ. ನೀವು ಆಫ್‌ಲೈನ್ ಆಗುತ್ತೀರಿ, ಎಲ್ಲಾ ಫೋನ್‌ಗಳಿಂದ ಸೈನ್ ಔಟ್ ಆಗುತ್ತೀರಿ, ಮತ್ತು ನಿಮ್ಮ ಹೆಸರು, ಮೊಬೈಲ್ ಸಂಖ್ಯೆ, ಇಮೇಲ್ ಮತ್ತು ಆದ್ಯತೆಗಳನ್ನು ಅಳಿಸಲಾಗುತ್ತದೆ.';
 
   @override
   String deleteAccountForfeit(String amount) {
-    return '$amount in your Nexmile wallet will be lost. Wallet money can\'t be paid out to a bank.';
+    return 'ನಿಮ್ಮ Nexmile ವಾಲೆಟ್‌ನಲ್ಲಿರುವ $amount ಮರಳಿ ಸಿಗುವುದಿಲ್ಲ. ವಾಲೆಟ್ ಹಣವನ್ನು ಬ್ಯಾಂಕ್‌ಗೆ ವರ್ಗಾಯಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ.';
   }
 
   @override
   String deleteAccountForfeitConfirm(String amount) {
-    return 'I understand I\'ll lose $amount';
+    return '$amount ನನಗೆ ಮರಳಿ ಸಿಗುವುದಿಲ್ಲ ಎಂದು ನನಗೆ ಅರ್ಥವಾಗಿದೆ';
   }
 
   @override
-  String get deleteAccountKept => 'We keep, as the law requires:';
+  String get deleteAccountKept =>
+      'ಕಾನೂನಿನ ಪ್ರಕಾರ ನಾವು ಇವುಗಳನ್ನು ಇರಿಸಿಕೊಳ್ಳುತ್ತೇವೆ:';
 }

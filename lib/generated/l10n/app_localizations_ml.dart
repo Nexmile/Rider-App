@@ -1801,41 +1801,42 @@ class AppLocalizationsMl extends AppLocalizations {
       'ഈ ഓർഡറിന് പുതിയ ഡെലിവറി പങ്കാളിയെ നിയോഗിച്ചു.';
 
   @override
-  String get deleteAccount => 'Delete account';
+  String get deleteAccount => 'അക്കൗണ്ട് ഇല്ലാതാക്കുക';
 
   @override
-  String get deleteAccountTitle => 'Delete your account?';
+  String get deleteAccountTitle => 'നിങ്ങളുടെ അക്കൗണ്ട് ഇല്ലാതാക്കണോ?';
 
   @override
-  String get accountDeleted => 'Your account has been deleted';
+  String get accountDeleted => 'നിങ്ങളുടെ അക്കൗണ്ട് ഇല്ലാതാക്കി';
 
   @override
-  String get closeLabel => 'Close';
+  String get closeLabel => 'അടയ്ക്കുക';
 
   @override
-  String get deleteAccountChecking => 'Checking your account…';
+  String get deleteAccountChecking => 'നിങ്ങളുടെ അക്കൗണ്ട് പരിശോധിക്കുന്നു…';
 
   @override
-  String get deleteAccountBlockedTitle => 'You can\'t delete your account yet';
+  String get deleteAccountBlockedTitle =>
+      'നിങ്ങളുടെ അക്കൗണ്ട് ഇപ്പോൾ ഇല്ലാതാക്കാനാകില്ല';
 
   @override
   String get deleteAccountBlockedBody =>
-      'Sort these out first, then try again. None of them is permanent.';
+      'ആദ്യം ഇവ പരിഹരിക്കുക, തുടർന്ന് വീണ്ടും ശ്രമിക്കുക. ഇവയൊന്നും സ്ഥിരമല്ല.';
 
   @override
   String get deleteAccountPermanent =>
-      'This can\'t be undone. You\'ll go off duty and be signed out on every phone, and your name, phone, email and preferences will be deleted.';
+      'ഇത് പഴയപടിയാക്കാനാകില്ല. നിങ്ങൾ ഓഫ്‌ലൈനാകും, എല്ലാ ഫോണുകളിൽ നിന്നും സൈൻ ഔട്ട് ആകും, നിങ്ങളുടെ പേര്, മൊബൈൽ നമ്പർ, ഇമെയിൽ, മുൻഗണനകൾ എന്നിവ ഇല്ലാതാക്കും.';
 
   @override
   String deleteAccountForfeit(String amount) {
-    return '$amount in your Nexmile wallet will be lost. Wallet money can\'t be paid out to a bank.';
+    return 'നിങ്ങളുടെ Nexmile വാലറ്റിലുള്ള $amount നഷ്ടമാകും. വാലറ്റിലെ പണം ബാങ്കിലേക്ക് മാറ്റാനാകില്ല.';
   }
 
   @override
   String deleteAccountForfeitConfirm(String amount) {
-    return 'I understand I\'ll lose $amount';
+    return '$amount എനിക്ക് നഷ്ടമാകുമെന്ന് ഞാൻ മനസ്സിലാക്കുന്നു';
   }
 
   @override
-  String get deleteAccountKept => 'We keep, as the law requires:';
+  String get deleteAccountKept => 'നിയമപ്രകാരം ഞങ്ങൾ ഇവ സൂക്ഷിക്കുന്നു:';
 }

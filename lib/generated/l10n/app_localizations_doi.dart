@@ -1799,41 +1799,42 @@ class AppLocalizationsDoi extends AppLocalizations {
       'एह् ऑर्डर नमें डिलीवरी पार्टनर गी सौंपेआ गेआ ऐ।';
 
   @override
-  String get deleteAccount => 'Delete account';
+  String get deleteAccount => 'खाता मताओ';
 
   @override
-  String get deleteAccountTitle => 'Delete your account?';
+  String get deleteAccountTitle => 'अपना खाता मताना ऐ?';
 
   @override
-  String get accountDeleted => 'Your account has been deleted';
+  String get accountDeleted => 'तुंदा खाता मताई दित्ता गेआ';
 
   @override
-  String get closeLabel => 'Close';
+  String get closeLabel => 'बंद करो';
 
   @override
-  String get deleteAccountChecking => 'Checking your account…';
+  String get deleteAccountChecking => 'तुंदा खाता जांचेआ जा करदा ऐ…';
 
   @override
-  String get deleteAccountBlockedTitle => 'You can\'t delete your account yet';
+  String get deleteAccountBlockedTitle =>
+      'तुंदा खाता हाल्ली नेईं मताया जाई सकदा';
 
   @override
   String get deleteAccountBlockedBody =>
-      'Sort these out first, then try again. None of them is permanent.';
+      'पैह्लें इनेंगी सुलझाओ, फ्ही कोशिश करो। इंदे चा कोई बी गल्ल हमेशां आस्तै नेईं ऐ।';
 
   @override
   String get deleteAccountPermanent =>
-      'This can\'t be undone. You\'ll go off duty and be signed out on every phone, and your name, phone, email and preferences will be deleted.';
+      'एह् वापस नेईं होई सकदा। तुस ऑफलाइन होई जाओगे, हर फोन थमां साइन आउट होई जाओगे, ते तुंदा नां, मोबाइल नंबर, ईमेल ते पसंद मताई दित्ते जाङन।';
 
   @override
   String deleteAccountForfeit(String amount) {
-    return '$amount in your Nexmile wallet will be lost. Wallet money can\'t be paid out to a bank.';
+    return 'तुंदे Nexmile वॉलेट च बचे दे $amount वापस नेईं मिलङन। वॉलेट दे पैसे बैंक च नेईं भेजे जाई सकदे।';
   }
 
   @override
   String deleteAccountForfeitConfirm(String amount) {
-    return 'I understand I\'ll lose $amount';
+    return 'मिगी पता ऐ जे $amount वापस नेईं मिलङन';
   }
 
   @override
-  String get deleteAccountKept => 'We keep, as the law requires:';
+  String get deleteAccountKept => 'कानून मताबक अस एह् रक्खने आं:';
 }

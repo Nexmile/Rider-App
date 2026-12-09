@@ -1800,41 +1800,42 @@ class AppLocalizationsOr extends AppLocalizations {
       'ଏହି ଅର୍ଡର ପାଇଁ ନୂଆ ଡେଲିଭରି ପାର୍ଟନର ନିଯୁକ୍ତ କରାଯାଇଛି।';
 
   @override
-  String get deleteAccount => 'Delete account';
+  String get deleteAccount => 'ଖାତା ବିଲୋପ କରନ୍ତୁ';
 
   @override
-  String get deleteAccountTitle => 'Delete your account?';
+  String get deleteAccountTitle => 'ଆପଣଙ୍କ ଖାତା ବିଲୋପ କରିବେ?';
 
   @override
-  String get accountDeleted => 'Your account has been deleted';
+  String get accountDeleted => 'ଆପଣଙ୍କ ଖାତା ବିଲୋପ କରାଗଲା';
 
   @override
-  String get closeLabel => 'Close';
+  String get closeLabel => 'ବନ୍ଦ କରନ୍ତୁ';
 
   @override
-  String get deleteAccountChecking => 'Checking your account…';
+  String get deleteAccountChecking => 'ଆପଣଙ୍କ ଖାତା ଯାଞ୍ଚ କରାଯାଉଛି…';
 
   @override
-  String get deleteAccountBlockedTitle => 'You can\'t delete your account yet';
+  String get deleteAccountBlockedTitle =>
+      'ଆପଣଙ୍କ ଖାତା ଏବେ ବିଲୋପ କରାଯାଇପାରିବ ନାହିଁ';
 
   @override
   String get deleteAccountBlockedBody =>
-      'Sort these out first, then try again. None of them is permanent.';
+      'ପ୍ରଥମେ ଏଗୁଡ଼ିକ ସମାଧାନ କରନ୍ତୁ, ତାପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ। ଏଥିରୁ କୌଣସିଟି ସ୍ଥାୟୀ ନୁହେଁ।';
 
   @override
   String get deleteAccountPermanent =>
-      'This can\'t be undone. You\'ll go off duty and be signed out on every phone, and your name, phone, email and preferences will be deleted.';
+      'ଏହାକୁ ଆଉ ଫେରାଇ ହେବ ନାହିଁ। ଆପଣ ଅଫଲାଇନ ହୋଇଯିବେ, ପ୍ରତ୍ୟେକ ଫୋନରୁ ସାଇନ ଆଉଟ ହୋଇଯିବେ, ଏବଂ ଆପଣଙ୍କ ନାମ, ମୋବାଇଲ ନମ୍ବର, ଇମେଲ ଓ ପସନ୍ଦ ବିଲୋପ କରାଯିବ।';
 
   @override
   String deleteAccountForfeit(String amount) {
-    return '$amount in your Nexmile wallet will be lost. Wallet money can\'t be paid out to a bank.';
+    return 'ଆପଣଙ୍କ Nexmile ୱାଲେଟରେ ଥିବା $amount ଆପଣ ଆଉ ଫେରି ପାଇବେ ନାହିଁ। ୱାଲେଟର ଟଙ୍କା ବ୍ୟାଙ୍କକୁ ଉଠାଇ ହେବ ନାହିଁ।';
   }
 
   @override
   String deleteAccountForfeitConfirm(String amount) {
-    return 'I understand I\'ll lose $amount';
+    return 'ମୁଁ ବୁଝିଛି ଯେ $amount ମୁଁ ଆଉ ଫେରି ପାଇବି ନାହିଁ';
   }
 
   @override
-  String get deleteAccountKept => 'We keep, as the law requires:';
+  String get deleteAccountKept => 'ଆଇନ ଅନୁସାରେ ଆମେ ଏସବୁ ରଖୁ:';
 }

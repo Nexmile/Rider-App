@@ -1799,41 +1799,42 @@ class AppLocalizationsBrx extends AppLocalizations {
       'बे अर्डारनि थाखाय गोदान डेलिभारि पार्टनार सायखनाय जाबाय।';
 
   @override
-  String get deleteAccount => 'Delete account';
+  String get deleteAccount => 'एकाउन्ट खोमोर';
 
   @override
-  String get deleteAccountTitle => 'Delete your account?';
+  String get deleteAccountTitle => 'नोंथांनि एकाउन्टखौ खोमोरनो नामा?';
 
   @override
-  String get accountDeleted => 'Your account has been deleted';
+  String get accountDeleted => 'नोंथांनि एकाउन्ट खोमोरबाय';
 
   @override
-  String get closeLabel => 'Close';
+  String get closeLabel => 'बन्द खालाम';
 
   @override
-  String get deleteAccountChecking => 'Checking your account…';
+  String get deleteAccountChecking => 'नोंथांनि एकाउन्टखौ नायगासिनो दङ…';
 
   @override
-  String get deleteAccountBlockedTitle => 'You can\'t delete your account yet';
+  String get deleteAccountBlockedTitle =>
+      'नोंथांनि एकाउन्टखौ दानो खोमोरनो हाया';
 
   @override
   String get deleteAccountBlockedBody =>
-      'Sort these out first, then try again. None of them is permanent.';
+      'गिबियावनो बेफोरखौ थिक खालाम, उनाव फिन नाजा। बेफोरा गासैबो मोनसे सम उनाव जोबगोन।';
 
   @override
   String get deleteAccountPermanent =>
-      'This can\'t be undone. You\'ll go off duty and be signed out on every phone, and your name, phone, email and preferences will be deleted.';
+      'बेखौ फिन सिगांनि बादि खालामनो हाया। नोंथाङो अफलाइन जागोन, गासै फननिफ्राय साइन आउट जागोन, आरो नोंथांनि मुं, मबाइल नामबार, इमेइल आरो सायखनायफोरखौ खोमोरगोन।';
 
   @override
   String deleteAccountForfeit(String amount) {
-    return '$amount in your Nexmile wallet will be lost. Wallet money can\'t be paid out to a bank.';
+    return 'नोंथांनि Nexmile वालेटआव दंनाय $amount गोमागोन। वालेटनि रांखौ बेंकआव दैथायनो हाया।';
   }
 
   @override
   String deleteAccountForfeitConfirm(String amount) {
-    return 'I understand I\'ll lose $amount';
+    return 'आं मिथियो, $amount गोमागोन';
   }
 
   @override
-  String get deleteAccountKept => 'We keep, as the law requires:';
+  String get deleteAccountKept => 'आइन बादि जों बेफोरखौ दोनो:';
 }

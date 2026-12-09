@@ -1792,41 +1792,41 @@ class AppLocalizationsKok extends AppLocalizations {
       'ही ऑर्डर नव्या डिलिव्हरी पार्टनराक नेमल्या.';
 
   @override
-  String get deleteAccount => 'Delete account';
+  String get deleteAccount => 'खातें काडात';
 
   @override
-  String get deleteAccountTitle => 'Delete your account?';
+  String get deleteAccountTitle => 'तुमचें खातें काडूं?';
 
   @override
-  String get accountDeleted => 'Your account has been deleted';
+  String get accountDeleted => 'तुमचें खातें काडलें';
 
   @override
-  String get closeLabel => 'Close';
+  String get closeLabel => 'बंद करात';
 
   @override
-  String get deleteAccountChecking => 'Checking your account…';
+  String get deleteAccountChecking => 'तुमचें खातें तपासपाचें काम चालू आसा…';
 
   @override
-  String get deleteAccountBlockedTitle => 'You can\'t delete your account yet';
+  String get deleteAccountBlockedTitle => 'तुमचें खातें अजून काडूंक जायना';
 
   @override
   String get deleteAccountBlockedBody =>
-      'Sort these out first, then try again. None of them is permanent.';
+      'पयलीं हें सोडयात, उपरांत परत यत्न करात. हातूंतलें खंयचेंच कायमचें ना.';
 
   @override
   String get deleteAccountPermanent =>
-      'This can\'t be undone. You\'ll go off duty and be signed out on every phone, and your name, phone, email and preferences will be deleted.';
+      'हें परत फाटीं घेवंक जायना. तुमी ऑफलायन जातले, सगळ्या फोनांचेर साइन आवट जातले, आनी तुमचें नांव, मोबायल क्रमांक, ईमेल आनी आवडी काडटले.';
 
   @override
   String deleteAccountForfeit(String amount) {
-    return '$amount in your Nexmile wallet will be lost. Wallet money can\'t be paid out to a bank.';
+    return 'तुमच्या Nexmile वॉलेटांतले $amount परत मेळचे नात. वॉलेटांतले पैशे बँकेंत धाडूंक जायना.';
   }
 
   @override
   String deleteAccountForfeitConfirm(String amount) {
-    return 'I understand I\'ll lose $amount';
+    return '$amount म्हाका परत मेळचे नात हें म्हाका कळटा';
   }
 
   @override
-  String get deleteAccountKept => 'We keep, as the law requires:';
+  String get deleteAccountKept => 'कायद्या प्रमाण आमी हें दवरतात:';
 }
