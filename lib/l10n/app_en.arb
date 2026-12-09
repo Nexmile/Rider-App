@@ -1716,5 +1716,41 @@
   "@otpCodeExpired": {"description": "After five wrong tries or five minutes the code stops working, even the right one."},
 
   "otpNewCodeSent": "New code sent. Use the one in the latest message; earlier codes no longer work.",
-  "@otpNewCodeSent": {"description": "After asking for a new sign-in code."}
+  "@otpNewCodeSent": {"description": "After asking for a new sign-in code."},
+
+  "chatSystemRiderChanged": "This order has a new delivery partner.",
+  "@chatSystemRiderChanged": {"description": "A line in the chat with the customer when another delivery partner takes over the order."},
+
+  "deleteAccount": "Delete account",
+  "@deleteAccount": {"description": "Profile action that closes the rider's account."},
+
+  "deleteAccountTitle": "Delete your account?",
+  "@deleteAccountTitle": {"description": "Title of the screen that asks before deleting."},
+
+  "accountDeleted": "Your account has been deleted",
+  "@accountDeleted": {"description": "After the account is deleted."},
+
+  "closeLabel": "Close",
+  "@closeLabel": {"description": "Closes a sheet."},
+
+  "deleteAccountChecking": "Checking your account…",
+  "@deleteAccountChecking": {"description": "While asking the server whether the account can be deleted."},
+
+  "deleteAccountBlockedTitle": "You can't delete your account yet",
+  "@deleteAccountBlockedTitle": {"description": "When something stops the account closing for now."},
+
+  "deleteAccountBlockedBody": "Sort these out first, then try again. None of them is permanent.",
+  "@deleteAccountBlockedBody": {"description": "Under the title, above the server's reasons."},
+
+  "deleteAccountPermanent": "This can't be undone. You'll go off duty and be signed out on every phone, and your name, phone, email and preferences will be deleted.",
+  "@deleteAccountPermanent": {"description": "What deleting a rider account does, on the screen that asks."},
+
+  "deleteAccountForfeit": "{amount} in your Nexmile wallet will be lost. Wallet money can't be paid out to a bank.",
+  "@deleteAccountForfeit": {"description": "Warning when the wallet still holds money.", "placeholders": {"amount": {"type": "String", "example": "₹240.50"}}},
+
+  "deleteAccountForfeitConfirm": "I understand I'll lose {amount}",
+  "@deleteAccountForfeitConfirm": {"description": "Tick box to check before deleting with money in the wallet.", "placeholders": {"amount": {"type": "String", "example": "₹240.50"}}},
+
+  "deleteAccountKept": "We keep, as the law requires:",
+  "@deleteAccountKept": {"description": "Heading above the server's list of what is kept after deleting."}
 }

@@ -8,6 +8,7 @@ import '../../core/localization/locale_controller.dart';
 import '../../core/router/app_router.dart';
 import '../../core/widgets/info_tile.dart';
 import '../../generated/l10n/app_localizations.dart';
+import '../auth/data/account_closure.dart';
 import '../auth/data/auth_failure.dart';
 import '../auth/data/auth_user.dart';
 import '../auth/state/auth_controller.dart';
@@ -17,6 +18,7 @@ import '../rider/state/order_controller.dart';
 import '../rider/state/payout_controller.dart';
 import '../rider/presentation/payouts/payouts_screen.dart';
 import '../rider/state/rider_controller.dart';
+import 'account_closure_sheet.dart';
 
 /// Rider profile, backed by `GET /v1/profile` and the already-loaded
 /// `RiderResource`.
@@ -272,6 +274,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         side: BorderSide(color: t.dangerBorder, width: 1.5),
                       ),
                     ),
+                    const SizedBox(height: NxSpace.xs),
+                    // Kept last and quiet: Google Play requires it, and it
+                    // should not compete with signing out for attention.
+                    TextButton.icon(
+                      key: const ValueKey<String>('profile-delete-account'),
+                      onPressed: () => _deleteAccount(context),
+                      icon: const Icon(Icons.delete_outline_rounded, size: 20),
+                      label: Text(l10n.deleteAccount),
+                      style: TextButton.styleFrom(foregroundColor: t.danger),
+                    ),
                   ],
                 ),
               ),
@@ -288,6 +300,44 @@ class _ProfileScreenState extends State<ProfileScreen> {
         StatusTone.negative => NxTone.danger,
         StatusTone.neutral => NxTone.neutral,
       };
+
+  /// Closes the account once the server has said it may and the rider has
+  /// confirmed. The server takes the rider off duty in the same step, so
+  /// the phone stops being offered orders; locally the same as signing out.
+  Future<void> _deleteAccount(BuildContext context) async {
+    final NavigatorState navigator = Navigator.of(context);
+    final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final AuthController auth = context.read<AuthController>();
+    final RiderController rider = context.read<RiderController>();
+    final OrderController orders = context.read<OrderController>();
+    final PayoutController payouts = context.read<PayoutController>();
+
+    final bool confirmed = await confirmAccountClosure(context);
+    if (!confirmed || !mounted) return;
+
+    final ClosureOutcome outcome = await auth.deleteAccount();
+    if (!mounted) return;
+    if (!outcome.isClosed) {
+      // In the server's words: it can name an order or an amount owed.
+      final String text = outcome.refusal ??
+          (outcome.failure ?? AuthFailure.unknown).message(l10n);
+      messenger
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(content: Text(text)));
+      return;
+    }
+    rider.reset();
+    orders.reset();
+    payouts.reset();
+    navigator.pushNamedAndRemoveUntil(
+      AppRoutes.login,
+      (Route<void> route) => false,
+    );
+    messenger
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(l10n.accountDeleted)));
+  }
 
   Future<void> _signOut(BuildContext context) async {
     final NavigatorState navigator = Navigator.of(context);

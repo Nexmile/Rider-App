@@ -1,8 +1,11 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../core/design/design.dart';
+import '../../../../core/push/open_chat.dart';
 import '../../../../generated/l10n/app_localizations.dart';
 import '../../data/chat_models.dart';
 import '../../data/order_chat_repository.dart';
@@ -38,6 +41,13 @@ String? chatQuickReplyText(AppLocalizations l10n, String? code) =>
       'wait_few_minutes' => l10n.chatQrWaitFewMinutes,
       _ => null,
     };
+
+/// A system line's words in this rider's language. Null for a code this
+/// build does not know, which is then shown in the server's English.
+String? chatSystemText(AppLocalizations l10n, String? code) => switch (code) {
+  'rider_changed' => l10n.chatSystemRiderChanged,
+  _ => null,
+};
 
 /// The rider's chat with the customer of the order in hand.
 ///
@@ -84,16 +94,23 @@ class _OrderChatScreenState extends State<OrderChatScreen> {
     orderId: widget.orderId,
   );
   final TextEditingController _field = TextEditingController();
+  StreamSubscription<void>? _nudges;
 
   @override
   void initState() {
     super.initState();
     _chat.open();
     _field.addListener(() => setState(() {}));
+    // A push for this thread reads it at once, and is not also shown as a
+    // notification over it.
+    OpenChat.opened(widget.orderId);
+    _nudges = OpenChat.nudges.listen((_) => _chat.refreshNow());
   }
 
   @override
   void dispose() {
+    _nudges?.cancel();
+    OpenChat.closed(widget.orderId);
     _chat.dispose();
     _field.dispose();
     super.dispose();
@@ -319,8 +336,10 @@ class _Bubble extends StatelessWidget {
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
     final NxTokens t = context.nx;
-    final String text =
-        chatQuickReplyText(l10n, message.quickReply) ?? message.body;
+    // A code wins over the sender's words: the reader's language, not theirs.
+    final String text = message.sender == ChatSender.system
+        ? chatSystemText(l10n, message.systemCode) ?? message.body
+        : chatQuickReplyText(l10n, message.quickReply) ?? message.body;
 
     if (message.sender == ChatSender.system) {
       return Padding(

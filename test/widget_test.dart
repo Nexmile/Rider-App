@@ -8,6 +8,8 @@ import 'package:google_maps_flutter/google_maps_flutter.dart' as gm;
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:nexmile_rider/app.dart';
+import 'package:nexmile_rider/features/auth/data/account_closure.dart';
+import 'package:nexmile_rider/core/push/open_chat.dart';
 import 'package:nexmile_rider/features/rider/data/chat_models.dart';
 import 'package:nexmile_rider/features/rider/data/order_chat_repository.dart';
 import 'package:nexmile_rider/features/rider/presentation/chat/order_chat_screen.dart';
@@ -191,6 +193,16 @@ class FakeAuthRepository implements AuthRepository {
 
   @override
   Future<void> signOut() async => signOutCount++;
+
+  /// What `GET /v1/profile/closure` answers.
+  AccountClosure closure = const AccountClosure(canClose: true);
+  int deleteAccountCount = 0;
+
+  @override
+  Future<AccountClosure> accountClosure() async => closure;
+
+  @override
+  Future<void> deleteAccount() async => deleteAccountCount++;
 }
 
 /// Scriptable stand-in for `/v1/rider`.
@@ -973,7 +985,8 @@ class FakeOrderChat implements OrderChatRepository {
         ],
         'meta': <String, dynamic>{
           'can_send': canSend,
-          'customer': <String, dynamic>{'name': 'Anand R'},
+          // As the server sends it: the delivery contact.
+          'contact': <String, dynamic>{'name': 'Lakshmi Amma'},
         },
       });
 
@@ -2035,6 +2048,77 @@ void main() {
       return repo;
     }
 
+    Future<void> tapDelete(WidgetTester tester) async {
+      final Finder button =
+          find.byKey(const ValueKey<String>('profile-delete-account'));
+      await tester.ensureVisible(button);
+      await tester.pumpAndSettle();
+      await tester.tap(button);
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('a rider owed money is told why the account cannot close yet',
+        (WidgetTester tester) async {
+      final FakeAuthRepository repo = FakeAuthRepository()
+        ..closure = AccountClosure.fromJson(<String, dynamic>{
+          'can_close': false,
+          'blockers': <Object>[
+            <String, dynamic>{
+              'code': 'PAYOUT_OWED',
+              'message': '₹1,240.00 is still to be paid to you. You can close '
+                  'your account once it reaches your bank.',
+            },
+          ],
+        });
+      await openProfile(tester, repository: repo);
+      await tapDelete(tester);
+
+      expect(find.text("You can't delete your account yet"), findsOneWidget);
+      // The server's sentence, figure and all.
+      expect(
+        find.text(
+          '₹1,240.00 is still to be paid to you. You can close your account '
+          'once it reaches your bank.',
+        ),
+        findsOneWidget,
+      );
+      expect(find.byKey(const ValueKey<String>('closure-delete')),
+          findsNothing);
+      expect(repo.deleteAccountCount, 0);
+    });
+
+    testWidgets('a rider who may close is asked once, then signed out',
+        (WidgetTester tester) async {
+      final FakeAuthRepository repo = FakeAuthRepository()
+        ..closure = AccountClosure.fromJson(<String, dynamic>{
+          'can_close': true,
+          'forfeited_wallet_balance': 0,
+          'retained': <String>[
+            'Identity and bank documents already verified, for as long as '
+                'the privacy policy states.',
+          ],
+        });
+      await openProfile(tester, repository: repo);
+      await tapDelete(tester);
+
+      expect(
+        find.textContaining("You'll go off duty and be signed out"),
+        findsOneWidget,
+      );
+      // Nothing in the wallet, so nothing to tick.
+      expect(find.byKey(const ValueKey<String>('closure-accept')),
+          findsNothing);
+      final Finder delete = find.byKey(const ValueKey<String>('closure-delete'));
+      await tester.ensureVisible(delete);
+      await tester.pumpAndSettle();
+      await tester.tap(delete);
+      await tester.pumpAndSettle();
+
+      expect(repo.deleteAccountCount, 1);
+      expect(find.byType(LoginScreen), findsOneWidget);
+      expect(_controller.isSignedIn, isFalse);
+    });
+
     testWidgets('opens from the dashboard and fetches GET /v1/profile',
         (WidgetTester tester) async {
       final FakeAuthRepository repo = await openProfile(tester);
@@ -2528,6 +2612,47 @@ void main() {
       expect(chat.sends.single['quick_reply'], 'arrived');
       expect(chat.sends.single['body'], "I've arrived");
       expect(find.textContaining('Sent'), findsOneWidget);
+    });
+
+    testWidgets('the chat names the delivery contact and reads system codes',
+        (WidgetTester tester) async {
+      final FakeOrderChat chat = FakeOrderChat();
+      chat.thread.add(<String, dynamic>{
+        'id': 1,
+        'sender': 'system',
+        'body': 'Delivery partner changed (English fallback)',
+        'system_code': 'rider_changed',
+        'created_at': '2026-12-08T13:39:00.000000Z',
+      });
+      final FakeRiderRepository rider = workingRider()
+        ..chatOnAccept =
+            const OrderChatInfo(enabled: true, canSend: true, unread: 0);
+      await onBoard(tester, rider, chat: chat);
+      await tester.tap(find.text('Accept'));
+      await _pumpLive(tester);
+      final Finder button = find.byKey(const ValueKey<String>('delivery-chat'));
+      await _scrollToDelivery(tester, button);
+      await tester.tap(button);
+      await _pumpLive(tester);
+
+      // The person receiving the order, from `meta.contact`.
+      expect(find.text('Lakshmi Amma'), findsOneWidget);
+      expect(find.text('This order has a new delivery partner.'),
+          findsOneWidget);
+      expect(find.text('Delivery partner changed (English fallback)'),
+          findsNothing);
+
+      // A push for this thread is read at once and not shown.
+      expect(OpenChat.orderId, '1001');
+      chat.customerSays('Gate 2 please');
+      expect(
+        OpenChat.absorbs(
+          <String, Object?>{'type': 'order.chat', 'order_id': '1001'},
+        ),
+        isTrue,
+      );
+      await _pumpLive(tester);
+      expect(find.text('Gate 2 please'), findsOneWidget);
     });
 
     testWidgets('no chat from the server shows no chat button',

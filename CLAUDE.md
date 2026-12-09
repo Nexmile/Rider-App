@@ -63,6 +63,14 @@ To point the app at another server, use `--dart-define=NEXMILE_API_BASE_URL=http
 - The OTP screen says "expired, request a new one" after 5 wrong tries or `expires_in`, and says to use the newest message after a resend.
 - The phone rules (`^[6-9]\d{9}$`, limits) are in the customer app's `docs/API.md`.
 
+## Deleting the account
+
+`features/profile/account_closure_sheet.dart`, opened from the profile's quiet "Delete account" button:
+- `GET /v1/profile/closure` is asked first. Blockers (`ORDER_IN_HAND`, `PAYOUT_OWED`) are shown in the server's words, because they carry amounts only the server knows. A wallet balance that will be lost must be ticked as accepted.
+- Then `DELETE /v1/profile`. The server takes the rider off duty and revokes every session in the same step, and the app then does what signing out does.
+- A refusal keeps the account and shows the server's reason.
+- Verified documents and settlement statements are kept by law; the server lists them in `retained`.
+
 ## Who may work
 
 `RiderController` decides which screen a rider sees:
@@ -156,7 +164,6 @@ Everyone else lands on one of these screens according to KYC status: blocked, un
 
 ## Open items (as of 2026-12-04)
 
-- **Play Store blocker:** the rider app has no "Delete account" option, and Google Play requires one. It waits on the backend saying what deleting a rider means for KYC documents, payouts and active orders. The customer app does it with `DELETE /v1/profile`.
 
 - **Backend:** switch `DISPATCH_MODE` to `push`, first tested on one restaurant outside peak hours with a second rider phone.
 - **User:**

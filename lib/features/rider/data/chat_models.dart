@@ -30,6 +30,7 @@ class ChatMessage {
     required this.body,
     this.id,
     this.quickReply,
+    this.systemCode,
     this.createdAt,
     this.delivery = ChatDelivery.sent,
   });
@@ -50,6 +51,10 @@ class ChatMessage {
   /// it in its own language. Null for typed text.
   final String? quickReply;
 
+  /// What a system line says, as a code (`rider_changed` …), so it reads in
+  /// the rider's language. [body] is the server's English fallback.
+  final String? systemCode;
+
   final DateTime? createdAt;
   final ChatDelivery delivery;
 
@@ -61,6 +66,7 @@ class ChatMessage {
     sender: sender,
     body: body,
     quickReply: quickReply,
+    systemCode: systemCode,
     createdAt: createdAt,
     delivery: delivery ?? this.delivery,
   );
@@ -71,6 +77,7 @@ class ChatMessage {
     final String body = '${raw['body'] ?? ''}'.trim();
     if (id == null || body.isEmpty) return null;
     final String code = '${raw['quick_reply'] ?? ''}'.trim();
+    final String system = '${raw['system_code'] ?? ''}'.trim();
     final String clientId = '${raw['client_id'] ?? ''}'.trim();
     return ChatMessage(
       id: id,
@@ -78,6 +85,7 @@ class ChatMessage {
       sender: ChatSender.fromWire(raw['sender']),
       body: body,
       quickReply: code.isEmpty ? null : code,
+      systemCode: system.isEmpty ? null : system,
       createdAt: DateTime.tryParse('${raw['created_at'] ?? ''}'),
     );
   }
@@ -111,7 +119,10 @@ class ChatPage {
     final Object? rawMeta = response['meta'];
     final Map<String, dynamic> meta =
         rawMeta is Map<String, dynamic> ? rawMeta : const <String, dynamic>{};
-    final Object? rawCustomer = meta['customer'];
+    // `contact`: who receives the order, which is not always the account
+    // holder (someone ordering for their parents). The same person as the
+    // delivery card's contact. `customer` was the first draft's name.
+    final Object? rawCustomer = meta['contact'] ?? meta['customer'];
     final Map<String, dynamic> customer =
         rawCustomer is Map<String, dynamic>
             ? rawCustomer

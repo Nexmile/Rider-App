@@ -4,6 +4,7 @@ import '../../../core/network/api_exception.dart';
 import 'auth_session.dart';
 import 'auth_user.dart';
 import 'login_identifier.dart';
+import 'account_closure.dart';
 
 /// Customer authentication.
 ///
@@ -38,6 +39,13 @@ abstract class AuthRepository {
 
   /// `POST /v1/auth/logout` — revokes this device only.
   Future<void> signOut();
+
+  /// `GET /v1/profile/closure`: may this account close, and why not.
+  Future<AccountClosure> accountClosure();
+
+  /// `DELETE /v1/profile`: closes the account. The server takes the rider
+  /// off duty and revokes every session in the same step.
+  Future<void> deleteAccount();
 }
 
 class ApiAuthRepository implements AuthRepository {
@@ -100,6 +108,16 @@ class ApiAuthRepository implements AuthRepository {
     final Map<String, dynamic> response = await _client.get('/v1/profile');
     return AuthUser.fromJson(_data(response));
   }
+
+  @override
+  Future<AccountClosure> accountClosure() async {
+    final Map<String, dynamic> response =
+        await _client.get('/v1/profile/closure');
+    return AccountClosure.fromJson(_data(response));
+  }
+
+  @override
+  Future<void> deleteAccount() => _client.delete('/v1/profile');
 
   @override
   Future<void> signOut() async {

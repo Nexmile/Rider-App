@@ -1780,4 +1780,47 @@ class AppLocalizationsMai extends AppLocalizations {
   @override
   String get otpNewCodeSent =>
       'नव कोड पठाओल गेल अछि। नवीनतम मैसेजक कोड प्रयोग करू; पुरान कोड आब काज नहि करत।';
+
+  @override
+  String get chatSystemRiderChanged =>
+      'ई ऑर्डर नव डिलीवरी पार्टनर केँ देल गेल अछि।';
+
+  @override
+  String get deleteAccount => 'Delete account';
+
+  @override
+  String get deleteAccountTitle => 'Delete your account?';
+
+  @override
+  String get accountDeleted => 'Your account has been deleted';
+
+  @override
+  String get closeLabel => 'Close';
+
+  @override
+  String get deleteAccountChecking => 'Checking your account…';
+
+  @override
+  String get deleteAccountBlockedTitle => 'You can\'t delete your account yet';
+
+  @override
+  String get deleteAccountBlockedBody =>
+      'Sort these out first, then try again. None of them is permanent.';
+
+  @override
+  String get deleteAccountPermanent =>
+      'This can\'t be undone. You\'ll go off duty and be signed out on every phone, and your name, phone, email and preferences will be deleted.';
+
+  @override
+  String deleteAccountForfeit(String amount) {
+    return '$amount in your Nexmile wallet will be lost. Wallet money can\'t be paid out to a bank.';
+  }
+
+  @override
+  String deleteAccountForfeitConfirm(String amount) {
+    return 'I understand I\'ll lose $amount';
+  }
+
+  @override
+  String get deleteAccountKept => 'We keep, as the law requires:';
 }
